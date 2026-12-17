@@ -10,7 +10,7 @@ func NewTokenerStubSpy() *TokenerStubSpy {
 	}
 }
 
-func (t *TokenerStubSpy) GenerateToken() (string, error) {
+func (t *TokenerStubSpy) GenerateToken(userId string) (string, error) {
 	t.generateCalled = true
 
 	return "token", nil

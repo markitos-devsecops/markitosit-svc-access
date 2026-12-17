@@ -1,4 +1,5 @@
 tests:
+	JWT_SECRET=12345 \
 	bash bin/app/tests.sh
 
 git-hook:

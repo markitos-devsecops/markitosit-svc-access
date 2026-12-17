@@ -21,6 +21,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	CredentialService_Healthy_FullMethodName  = "/markitoit.svc.golden.CredentialService/Healthy"
+	CredentialService_Login_FullMethodName    = "/markitoit.svc.golden.CredentialService/Login"
 	CredentialService_Register_FullMethodName = "/markitoit.svc.golden.CredentialService/Register"
 	CredentialService_Update_FullMethodName   = "/markitoit.svc.golden.CredentialService/Update"
 	CredentialService_Get_FullMethodName      = "/markitoit.svc.golden.CredentialService/Get"
@@ -32,6 +33,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type CredentialServiceClient interface {
 	Healthy(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*HealthyResponse, error)
+	Login(ctx context.Context, in *LoginRequest, opts ...grpc.CallOption) (*LoginResponse, error)
 	Register(ctx context.Context, in *RegisterCredentialRequest, opts ...grpc.CallOption) (*RegisterCredentialResponse, error)
 	Update(ctx context.Context, in *UpdateCredentialRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	Get(ctx context.Context, in *GetCredentialRequest, opts ...grpc.CallOption) (*Credential, error)
@@ -50,6 +52,16 @@ func (c *credentialServiceClient) Healthy(ctx context.Context, in *emptypb.Empty
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(HealthyResponse)
 	err := c.cc.Invoke(ctx, CredentialService_Healthy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *credentialServiceClient) Login(ctx context.Context, in *LoginRequest, opts ...grpc.CallOption) (*LoginResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LoginResponse)
+	err := c.cc.Invoke(ctx, CredentialService_Login_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -101,6 +113,7 @@ func (c *credentialServiceClient) Delete(ctx context.Context, in *DeleteCredenti
 // for forward compatibility.
 type CredentialServiceServer interface {
 	Healthy(context.Context, *emptypb.Empty) (*HealthyResponse, error)
+	Login(context.Context, *LoginRequest) (*LoginResponse, error)
 	Register(context.Context, *RegisterCredentialRequest) (*RegisterCredentialResponse, error)
 	Update(context.Context, *UpdateCredentialRequest) (*emptypb.Empty, error)
 	Get(context.Context, *GetCredentialRequest) (*Credential, error)
@@ -117,6 +130,9 @@ type UnimplementedCredentialServiceServer struct{}
 
 func (UnimplementedCredentialServiceServer) Healthy(context.Context, *emptypb.Empty) (*HealthyResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Healthy not implemented")
+}
+func (UnimplementedCredentialServiceServer) Login(context.Context, *LoginRequest) (*LoginResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Login not implemented")
 }
 func (UnimplementedCredentialServiceServer) Register(context.Context, *RegisterCredentialRequest) (*RegisterCredentialResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Register not implemented")
@@ -165,6 +181,24 @@ func _CredentialService_Healthy_Handler(srv interface{}, ctx context.Context, de
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(CredentialServiceServer).Healthy(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CredentialService_Login_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LoginRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CredentialServiceServer).Login(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CredentialService_Login_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CredentialServiceServer).Login(ctx, req.(*LoginRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -251,6 +285,10 @@ var CredentialService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Healthy",
 			Handler:    _CredentialService_Healthy_Handler,
+		},
+		{
+			MethodName: "Login",
+			Handler:    _CredentialService_Login_Handler,
 		},
 		{
 			MethodName: "Register",

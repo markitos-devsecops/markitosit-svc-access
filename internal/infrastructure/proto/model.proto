@@ -17,6 +17,15 @@ message Credential {
   google.protobuf.Timestamp updated_at = 7;
 }
 
+message LoginRequest {
+  string username = 1;
+  string hash = 2;  
+}
+
+message LoginResponse {
+  string token = 1;
+}
+
 message RegisterCredentialRequest {
   string username = 2;
   string hash = 3;
@@ -56,6 +65,7 @@ message HealthyResponse {
 
 service CredentialService {
   rpc Healthy(google.protobuf.Empty) returns (HealthyResponse);
+  rpc Login(LoginRequest) returns (LoginResponse);
   rpc Register(RegisterCredentialRequest) returns (RegisterCredentialResponse);
   rpc Update(UpdateCredentialRequest) returns (google.protobuf.Empty);
   rpc Get(GetCredentialRequest) returns (Credential);

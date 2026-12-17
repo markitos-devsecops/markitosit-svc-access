@@ -20,10 +20,11 @@ import (
 const testPostgresDSN = "postgres://postgres:postgres@localhost:5433/service_credentials?sslmode=disable"
 
 var hasher = clients.NewBCryptHasher()
+var tokener = clients.NewJWTTokener()
 var repository, err = clients.NewPostgresRepository(testPostgresDSN)
 
 func TestHealthy(t *testing.T) {
-	server := gapi.NewServer(repository, hasher)
+	server := gapi.NewServer(repository, hasher, tokener)
 
 	response, err := server.Healthy(t.Context(), &emptypb.Empty{})
 
@@ -32,7 +33,7 @@ func TestHealthy(t *testing.T) {
 }
 
 func TestCredentialServiceEndToEnd(t *testing.T) {
-	client := startTestServer(t, gapi.NewServer(repository, hasher))
+	client := startTestServer(t, gapi.NewServer(repository, hasher, tokener))
 
 	registerResponse, err := client.Register(t.Context(), &gapi.RegisterCredentialRequest{
 		Username: test.VALID_USERNAME,
@@ -41,6 +42,13 @@ func TestCredentialServiceEndToEnd(t *testing.T) {
 	})
 	require.NoError(t, err)
 	require.NotEmpty(t, registerResponse.Id)
+
+	loginResponse, err := client.Login(t.Context(), &gapi.LoginRequest{
+		Username: test.VALID_USERNAME,
+		Hash:     test.VALID_HASH,
+	})
+	require.NoError(t, err)
+	require.NotEmpty(t, loginResponse.Token)
 
 	t.Cleanup(func() {
 		_, _ = client.Delete(context.Background(), &gapi.DeleteCredentialRequest{Id: registerResponse.Id})
@@ -68,7 +76,6 @@ func TestCredentialServiceEndToEnd(t *testing.T) {
 
 	_, err = client.Get(t.Context(), &gapi.GetCredentialRequest{Id: registerResponse.Id})
 	assert.Equal(t, codes.NotFound, status.Code(err))
-
 }
 
 func startTestServer(t *testing.T, service gapi.CredentialServiceServer) gapi.CredentialServiceClient {

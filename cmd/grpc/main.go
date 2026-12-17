@@ -46,7 +46,7 @@ func run() error {
 	}
 
 	server := grpc.NewServer()
-	gapi.RegisterCredentialServiceServer(server, gapi.NewServer(repository, clients.NewBCryptHasher()))
+	gapi.RegisterCredentialServiceServer(server, gapi.NewServer(repository, clients.NewBCryptHasher(), clients.NewJWTTokener()))
 
 	log.Printf("gRPC server listening on %s", serverAddress)
 	if err := server.Serve(listener); err != nil {

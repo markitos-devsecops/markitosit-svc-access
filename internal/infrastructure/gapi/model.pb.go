@@ -108,6 +108,102 @@ func (x *Credential) GetUpdatedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+type LoginRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Username      string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
+	Hash          string                 `protobuf:"bytes,2,opt,name=hash,proto3" json:"hash,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LoginRequest) Reset() {
+	*x = LoginRequest{}
+	mi := &file_model_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LoginRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LoginRequest) ProtoMessage() {}
+
+func (x *LoginRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_model_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LoginRequest.ProtoReflect.Descriptor instead.
+func (*LoginRequest) Descriptor() ([]byte, []int) {
+	return file_model_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *LoginRequest) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *LoginRequest) GetHash() string {
+	if x != nil {
+		return x.Hash
+	}
+	return ""
+}
+
+type LoginResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Token         string                 `protobuf:"bytes,1,opt,name=token,proto3" json:"token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LoginResponse) Reset() {
+	*x = LoginResponse{}
+	mi := &file_model_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LoginResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LoginResponse) ProtoMessage() {}
+
+func (x *LoginResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_model_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LoginResponse.ProtoReflect.Descriptor instead.
+func (*LoginResponse) Descriptor() ([]byte, []int) {
+	return file_model_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *LoginResponse) GetToken() string {
+	if x != nil {
+		return x.Token
+	}
+	return ""
+}
+
 type RegisterCredentialRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Username      string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
@@ -119,7 +215,7 @@ type RegisterCredentialRequest struct {
 
 func (x *RegisterCredentialRequest) Reset() {
 	*x = RegisterCredentialRequest{}
-	mi := &file_model_proto_msgTypes[1]
+	mi := &file_model_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -131,7 +227,7 @@ func (x *RegisterCredentialRequest) String() string {
 func (*RegisterCredentialRequest) ProtoMessage() {}
 
 func (x *RegisterCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[1]
+	mi := &file_model_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -144,7 +240,7 @@ func (x *RegisterCredentialRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterCredentialRequest.ProtoReflect.Descriptor instead.
 func (*RegisterCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{1}
+	return file_model_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *RegisterCredentialRequest) GetUsername() string {
@@ -177,7 +273,7 @@ type RegisterCredentialResponse struct {
 
 func (x *RegisterCredentialResponse) Reset() {
 	*x = RegisterCredentialResponse{}
-	mi := &file_model_proto_msgTypes[2]
+	mi := &file_model_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -189,7 +285,7 @@ func (x *RegisterCredentialResponse) String() string {
 func (*RegisterCredentialResponse) ProtoMessage() {}
 
 func (x *RegisterCredentialResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[2]
+	mi := &file_model_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -202,7 +298,7 @@ func (x *RegisterCredentialResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterCredentialResponse.ProtoReflect.Descriptor instead.
 func (*RegisterCredentialResponse) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{2}
+	return file_model_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *RegisterCredentialResponse) GetId() string {
@@ -224,7 +320,7 @@ type UpdateCredentialRequest struct {
 
 func (x *UpdateCredentialRequest) Reset() {
 	*x = UpdateCredentialRequest{}
-	mi := &file_model_proto_msgTypes[3]
+	mi := &file_model_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -236,7 +332,7 @@ func (x *UpdateCredentialRequest) String() string {
 func (*UpdateCredentialRequest) ProtoMessage() {}
 
 func (x *UpdateCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[3]
+	mi := &file_model_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -249,7 +345,7 @@ func (x *UpdateCredentialRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateCredentialRequest.ProtoReflect.Descriptor instead.
 func (*UpdateCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{3}
+	return file_model_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *UpdateCredentialRequest) GetId() string {
@@ -289,7 +385,7 @@ type GetCredentialRequest struct {
 
 func (x *GetCredentialRequest) Reset() {
 	*x = GetCredentialRequest{}
-	mi := &file_model_proto_msgTypes[4]
+	mi := &file_model_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -301,7 +397,7 @@ func (x *GetCredentialRequest) String() string {
 func (*GetCredentialRequest) ProtoMessage() {}
 
 func (x *GetCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[4]
+	mi := &file_model_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -314,7 +410,7 @@ func (x *GetCredentialRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCredentialRequest.ProtoReflect.Descriptor instead.
 func (*GetCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{4}
+	return file_model_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GetCredentialRequest) GetId() string {
@@ -333,7 +429,7 @@ type DeleteCredentialRequest struct {
 
 func (x *DeleteCredentialRequest) Reset() {
 	*x = DeleteCredentialRequest{}
-	mi := &file_model_proto_msgTypes[5]
+	mi := &file_model_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -345,7 +441,7 @@ func (x *DeleteCredentialRequest) String() string {
 func (*DeleteCredentialRequest) ProtoMessage() {}
 
 func (x *DeleteCredentialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[5]
+	mi := &file_model_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -358,7 +454,7 @@ func (x *DeleteCredentialRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteCredentialRequest.ProtoReflect.Descriptor instead.
 func (*DeleteCredentialRequest) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{5}
+	return file_model_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *DeleteCredentialRequest) GetId() string {
@@ -377,7 +473,7 @@ type ListCredentialsByUserRequest struct {
 
 func (x *ListCredentialsByUserRequest) Reset() {
 	*x = ListCredentialsByUserRequest{}
-	mi := &file_model_proto_msgTypes[6]
+	mi := &file_model_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -389,7 +485,7 @@ func (x *ListCredentialsByUserRequest) String() string {
 func (*ListCredentialsByUserRequest) ProtoMessage() {}
 
 func (x *ListCredentialsByUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[6]
+	mi := &file_model_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -402,7 +498,7 @@ func (x *ListCredentialsByUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCredentialsByUserRequest.ProtoReflect.Descriptor instead.
 func (*ListCredentialsByUserRequest) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{6}
+	return file_model_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ListCredentialsByUserRequest) GetUserId() string {
@@ -421,7 +517,7 @@ type ListCredentialsByUserResponse struct {
 
 func (x *ListCredentialsByUserResponse) Reset() {
 	*x = ListCredentialsByUserResponse{}
-	mi := &file_model_proto_msgTypes[7]
+	mi := &file_model_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -433,7 +529,7 @@ func (x *ListCredentialsByUserResponse) String() string {
 func (*ListCredentialsByUserResponse) ProtoMessage() {}
 
 func (x *ListCredentialsByUserResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[7]
+	mi := &file_model_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -446,7 +542,7 @@ func (x *ListCredentialsByUserResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCredentialsByUserResponse.ProtoReflect.Descriptor instead.
 func (*ListCredentialsByUserResponse) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{7}
+	return file_model_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ListCredentialsByUserResponse) GetCredentials() []*Credential {
@@ -465,7 +561,7 @@ type HealthyResponse struct {
 
 func (x *HealthyResponse) Reset() {
 	*x = HealthyResponse{}
-	mi := &file_model_proto_msgTypes[8]
+	mi := &file_model_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -477,7 +573,7 @@ func (x *HealthyResponse) String() string {
 func (*HealthyResponse) ProtoMessage() {}
 
 func (x *HealthyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[8]
+	mi := &file_model_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -490,7 +586,7 @@ func (x *HealthyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HealthyResponse.ProtoReflect.Descriptor instead.
 func (*HealthyResponse) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{8}
+	return file_model_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *HealthyResponse) GetMetrics() *structpb.Struct {
@@ -514,7 +610,12 @@ const file_model_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"_\n" +
+	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\">\n" +
+	"\fLoginRequest\x12\x1a\n" +
+	"\busername\x18\x01 \x01(\tR\busername\x12\x12\n" +
+	"\x04hash\x18\x02 \x01(\tR\x04hash\"%\n" +
+	"\rLoginResponse\x12\x14\n" +
+	"\x05token\x18\x01 \x01(\tR\x05token\"_\n" +
 	"\x19RegisterCredentialRequest\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12\x12\n" +
 	"\x04hash\x18\x03 \x01(\tR\x04hash\x12\x12\n" +
@@ -535,9 +636,10 @@ const file_model_proto_rawDesc = "" +
 	"\x1dListCredentialsByUserResponse\x12B\n" +
 	"\vcredentials\x18\x01 \x03(\v2 .markitoit.svc.golden.CredentialR\vcredentials\"D\n" +
 	"\x0fHealthyResponse\x121\n" +
-	"\ametrics\x18\x01 \x01(\v2\x17.google.protobuf.StructR\ametrics2\xc3\x03\n" +
+	"\ametrics\x18\x01 \x01(\v2\x17.google.protobuf.StructR\ametrics2\x95\x04\n" +
 	"\x11CredentialService\x12H\n" +
-	"\aHealthy\x12\x16.google.protobuf.Empty\x1a%.markitoit.svc.golden.HealthyResponse\x12m\n" +
+	"\aHealthy\x12\x16.google.protobuf.Empty\x1a%.markitoit.svc.golden.HealthyResponse\x12P\n" +
+	"\x05Login\x12\".markitoit.svc.golden.LoginRequest\x1a#.markitoit.svc.golden.LoginResponse\x12m\n" +
 	"\bRegister\x12/.markitoit.svc.golden.RegisterCredentialRequest\x1a0.markitoit.svc.golden.RegisterCredentialResponse\x12O\n" +
 	"\x06Update\x12-.markitoit.svc.golden.UpdateCredentialRequest\x1a\x16.google.protobuf.Empty\x12S\n" +
 	"\x03Get\x12*.markitoit.svc.golden.GetCredentialRequest\x1a .markitoit.svc.golden.Credential\x12O\n" +
@@ -555,38 +657,42 @@ func file_model_proto_rawDescGZIP() []byte {
 	return file_model_proto_rawDescData
 }
 
-var file_model_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_model_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_model_proto_goTypes = []any{
 	(*Credential)(nil),                    // 0: markitoit.svc.golden.Credential
-	(*RegisterCredentialRequest)(nil),     // 1: markitoit.svc.golden.RegisterCredentialRequest
-	(*RegisterCredentialResponse)(nil),    // 2: markitoit.svc.golden.RegisterCredentialResponse
-	(*UpdateCredentialRequest)(nil),       // 3: markitoit.svc.golden.UpdateCredentialRequest
-	(*GetCredentialRequest)(nil),          // 4: markitoit.svc.golden.GetCredentialRequest
-	(*DeleteCredentialRequest)(nil),       // 5: markitoit.svc.golden.DeleteCredentialRequest
-	(*ListCredentialsByUserRequest)(nil),  // 6: markitoit.svc.golden.ListCredentialsByUserRequest
-	(*ListCredentialsByUserResponse)(nil), // 7: markitoit.svc.golden.ListCredentialsByUserResponse
-	(*HealthyResponse)(nil),               // 8: markitoit.svc.golden.HealthyResponse
-	(*timestamppb.Timestamp)(nil),         // 9: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),               // 10: google.protobuf.Struct
-	(*emptypb.Empty)(nil),                 // 11: google.protobuf.Empty
+	(*LoginRequest)(nil),                  // 1: markitoit.svc.golden.LoginRequest
+	(*LoginResponse)(nil),                 // 2: markitoit.svc.golden.LoginResponse
+	(*RegisterCredentialRequest)(nil),     // 3: markitoit.svc.golden.RegisterCredentialRequest
+	(*RegisterCredentialResponse)(nil),    // 4: markitoit.svc.golden.RegisterCredentialResponse
+	(*UpdateCredentialRequest)(nil),       // 5: markitoit.svc.golden.UpdateCredentialRequest
+	(*GetCredentialRequest)(nil),          // 6: markitoit.svc.golden.GetCredentialRequest
+	(*DeleteCredentialRequest)(nil),       // 7: markitoit.svc.golden.DeleteCredentialRequest
+	(*ListCredentialsByUserRequest)(nil),  // 8: markitoit.svc.golden.ListCredentialsByUserRequest
+	(*ListCredentialsByUserResponse)(nil), // 9: markitoit.svc.golden.ListCredentialsByUserResponse
+	(*HealthyResponse)(nil),               // 10: markitoit.svc.golden.HealthyResponse
+	(*timestamppb.Timestamp)(nil),         // 11: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),               // 12: google.protobuf.Struct
+	(*emptypb.Empty)(nil),                 // 13: google.protobuf.Empty
 }
 var file_model_proto_depIdxs = []int32{
-	9,  // 0: markitoit.svc.golden.Credential.created_at:type_name -> google.protobuf.Timestamp
-	9,  // 1: markitoit.svc.golden.Credential.updated_at:type_name -> google.protobuf.Timestamp
+	11, // 0: markitoit.svc.golden.Credential.created_at:type_name -> google.protobuf.Timestamp
+	11, // 1: markitoit.svc.golden.Credential.updated_at:type_name -> google.protobuf.Timestamp
 	0,  // 2: markitoit.svc.golden.ListCredentialsByUserResponse.credentials:type_name -> markitoit.svc.golden.Credential
-	10, // 3: markitoit.svc.golden.HealthyResponse.metrics:type_name -> google.protobuf.Struct
-	11, // 4: markitoit.svc.golden.CredentialService.Healthy:input_type -> google.protobuf.Empty
-	1,  // 5: markitoit.svc.golden.CredentialService.Register:input_type -> markitoit.svc.golden.RegisterCredentialRequest
-	3,  // 6: markitoit.svc.golden.CredentialService.Update:input_type -> markitoit.svc.golden.UpdateCredentialRequest
-	4,  // 7: markitoit.svc.golden.CredentialService.Get:input_type -> markitoit.svc.golden.GetCredentialRequest
-	5,  // 8: markitoit.svc.golden.CredentialService.Delete:input_type -> markitoit.svc.golden.DeleteCredentialRequest
-	8,  // 9: markitoit.svc.golden.CredentialService.Healthy:output_type -> markitoit.svc.golden.HealthyResponse
-	2,  // 10: markitoit.svc.golden.CredentialService.Register:output_type -> markitoit.svc.golden.RegisterCredentialResponse
-	11, // 11: markitoit.svc.golden.CredentialService.Update:output_type -> google.protobuf.Empty
-	0,  // 12: markitoit.svc.golden.CredentialService.Get:output_type -> markitoit.svc.golden.Credential
-	11, // 13: markitoit.svc.golden.CredentialService.Delete:output_type -> google.protobuf.Empty
-	9,  // [9:14] is the sub-list for method output_type
-	4,  // [4:9] is the sub-list for method input_type
+	12, // 3: markitoit.svc.golden.HealthyResponse.metrics:type_name -> google.protobuf.Struct
+	13, // 4: markitoit.svc.golden.CredentialService.Healthy:input_type -> google.protobuf.Empty
+	1,  // 5: markitoit.svc.golden.CredentialService.Login:input_type -> markitoit.svc.golden.LoginRequest
+	3,  // 6: markitoit.svc.golden.CredentialService.Register:input_type -> markitoit.svc.golden.RegisterCredentialRequest
+	5,  // 7: markitoit.svc.golden.CredentialService.Update:input_type -> markitoit.svc.golden.UpdateCredentialRequest
+	6,  // 8: markitoit.svc.golden.CredentialService.Get:input_type -> markitoit.svc.golden.GetCredentialRequest
+	7,  // 9: markitoit.svc.golden.CredentialService.Delete:input_type -> markitoit.svc.golden.DeleteCredentialRequest
+	10, // 10: markitoit.svc.golden.CredentialService.Healthy:output_type -> markitoit.svc.golden.HealthyResponse
+	2,  // 11: markitoit.svc.golden.CredentialService.Login:output_type -> markitoit.svc.golden.LoginResponse
+	4,  // 12: markitoit.svc.golden.CredentialService.Register:output_type -> markitoit.svc.golden.RegisterCredentialResponse
+	13, // 13: markitoit.svc.golden.CredentialService.Update:output_type -> google.protobuf.Empty
+	0,  // 14: markitoit.svc.golden.CredentialService.Get:output_type -> markitoit.svc.golden.Credential
+	13, // 15: markitoit.svc.golden.CredentialService.Delete:output_type -> google.protobuf.Empty
+	10, // [10:16] is the sub-list for method output_type
+	4,  // [4:10] is the sub-list for method input_type
 	4,  // [4:4] is the sub-list for extension type_name
 	4,  // [4:4] is the sub-list for extension extendee
 	0,  // [0:4] is the sub-list for field type_name
@@ -603,7 +709,7 @@ func file_model_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_model_proto_rawDesc), len(file_model_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   9,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
