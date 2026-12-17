@@ -36,7 +36,7 @@ func (c *LoginUseCase) Execute(username, plainPassword string) (*string, error) 
 		return nil, ErrUnauthorized
 	}
 
-	result, err := c.tokener.GenerateToken("an user id")
+	result, err := c.tokener.GenerateToken(existing.Id.Value())
 	if err != nil {
 		return nil, ErrUnauthorized
 	}
