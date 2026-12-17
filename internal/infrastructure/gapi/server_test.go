@@ -37,40 +37,40 @@ func TestCredentialServiceEndToEnd(t *testing.T) {
 
 	client := startTestServer(t, gapi.NewServer(repository))
 
-	createResponse, err := client.Create(t.Context(), &gapi.CreateCredentialRequest{
+	registerResponse, err := client.Register(t.Context(), &gapi.RegisterCredentialRequest{
 		Username: test.VALID_USERNAME,
 		Hash:     test.VALID_HASH,
 		Tags:     test.VALID_TAGS,
 	})
 	require.NoError(t, err)
-	require.NotEmpty(t, createResponse.Id)
+	require.NotEmpty(t, registerResponse.Id)
 
 	t.Cleanup(func() {
-		_, _ = client.Delete(context.Background(), &gapi.DeleteCredentialRequest{Id: createResponse.Id})
+		_, _ = client.Delete(context.Background(), &gapi.DeleteCredentialRequest{Id: registerResponse.Id})
 	})
 
-	credential, err := client.Get(t.Context(), &gapi.GetCredentialRequest{Id: createResponse.Id})
+	credential, err := client.Get(t.Context(), &gapi.GetCredentialRequest{Id: registerResponse.Id})
 	require.NoError(t, err)
-	assert.Equal(t, createResponse.Id, credential.Id)
+	assert.Equal(t, registerResponse.Id, credential.Id)
 
 	_, err = client.Update(t.Context(), &gapi.UpdateCredentialRequest{
-		Id:       createResponse.Id,
+		Id:       registerResponse.Id,
 		Username: "updated-username@gmail.com",
 		Hash:     "updated-hash",
 		Tags:     "updated,tag",
 	})
 	require.NoError(t, err)
 
-	credential, err = client.Get(t.Context(), &gapi.GetCredentialRequest{Id: createResponse.Id})
+	credential, err = client.Get(t.Context(), &gapi.GetCredentialRequest{Id: registerResponse.Id})
 	require.NoError(t, err)
 	assert.Equal(t, "updated-username@gmail.com", credential.Username)
 	assert.Equal(t, "updated-hash", credential.Hash)
 	assert.Equal(t, "updated,tag", credential.Tags)
 
-	_, err = client.Delete(t.Context(), &gapi.DeleteCredentialRequest{Id: createResponse.Id})
+	_, err = client.Delete(t.Context(), &gapi.DeleteCredentialRequest{Id: registerResponse.Id})
 	require.NoError(t, err)
 
-	_, err = client.Get(t.Context(), &gapi.GetCredentialRequest{Id: createResponse.Id})
+	_, err = client.Get(t.Context(), &gapi.GetCredentialRequest{Id: registerResponse.Id})
 	assert.Equal(t, codes.NotFound, status.Code(err))
 }
 

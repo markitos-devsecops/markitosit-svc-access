@@ -6,17 +6,17 @@ import (
 	"markitoit-svc-golden/internal/domain/models"
 )
 
-type CreateUseCase struct {
+type RegisterUseCase struct {
 	repository contracts.Repository
 }
 
-func NewCreateUseCase(repository contracts.Repository) *CreateUseCase {
-	return &CreateUseCase{
+func NewRegisterUseCase(repository contracts.Repository) *RegisterUseCase {
+	return &RegisterUseCase{
 		repository: repository,
 	}
 }
 
-func (c *CreateUseCase) Execute(username, hash, tags string) (*string, error) {
+func (c *RegisterUseCase) Execute(username, hash, tags string) (*string, error) {
 	resource, errs := models.NewCredential(username, hash, tags)
 	if len(errs) > 0 {
 		return nil, errors.Join(errs...)

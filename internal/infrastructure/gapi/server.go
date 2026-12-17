@@ -25,20 +25,20 @@ var (
 type Server struct {
 	UnimplementedCredentialServiceServer
 
-	repository    contracts.Repository
-	createUseCase *application.CreateUseCase
-	updateUseCase *application.UpdateUseCase
-	getUseCase    *application.GetUseCase
-	deleteUseCase *application.DeleteUseCase
+	repository      contracts.Repository
+	registerUseCase *application.RegisterUseCase
+	updateUseCase   *application.UpdateUseCase
+	getUseCase      *application.GetUseCase
+	deleteUseCase   *application.DeleteUseCase
 }
 
 func NewServer(repository contracts.Repository) *Server {
 	return &Server{
-		repository:    repository,
-		createUseCase: application.NewCreateUseCase(repository),
-		updateUseCase: application.NewUpdateUseCase(repository),
-		getUseCase:    application.NewGetUseCase(repository),
-		deleteUseCase: application.NewDeleteUseCase(repository),
+		repository:      repository,
+		registerUseCase: application.NewRegisterUseCase(repository),
+		updateUseCase:   application.NewUpdateUseCase(repository),
+		getUseCase:      application.NewGetUseCase(repository),
+		deleteUseCase:   application.NewDeleteUseCase(repository),
 	}
 }
 
@@ -57,12 +57,12 @@ func (s *Server) Healthy(ctx context.Context, _ *emptypb.Empty) (*HealthyRespons
 	return &HealthyResponse{Metrics: metrics}, nil
 }
 
-func (s *Server) Create(_ context.Context, request *CreateCredentialRequest) (*CreateCredentialResponse, error) {
+func (s *Server) Register(_ context.Context, request *RegisterCredentialRequest) (*RegisterCredentialResponse, error) {
 	if request == nil {
 		return nil, ErrRequestRequired
 	}
 
-	id, err := s.createUseCase.Execute(
+	id, err := s.registerUseCase.Execute(
 		request.Username,
 		request.Hash,
 		request.Tags,
@@ -71,7 +71,7 @@ func (s *Server) Create(_ context.Context, request *CreateCredentialRequest) (*C
 		return nil, toGRPCError(err)
 	}
 
-	return &CreateCredentialResponse{Id: *id}, nil
+	return &RegisterCredentialResponse{Id: *id}, nil
 }
 
 func (s *Server) Update(_ context.Context, request *UpdateCredentialRequest) (*emptypb.Empty, error) {

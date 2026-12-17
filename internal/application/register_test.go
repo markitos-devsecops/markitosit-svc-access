@@ -10,11 +10,11 @@ import (
 )
 
 var createRepository = test.NewRepositoryStubSpy()
-var createSut = application.NewCreateUseCase(createRepository)
+var registerSut = application.NewRegisterUseCase(createRepository)
 
-func TestCreate_ItShouldCreateAResource(t *testing.T) {
+func TestRegister_ItShouldCreateAResource(t *testing.T) {
 
-	result, err := createSut.Execute(test.VALID_USERNAME, test.VALID_HASH, test.VALID_TAGS)
+	result, err := registerSut.Execute(test.VALID_USERNAME, test.VALID_HASH, test.VALID_TAGS)
 
 	assert.NotNil(t, result)
 	assert.NoError(t, err)
@@ -22,8 +22,8 @@ func TestCreate_ItShouldCreateAResource(t *testing.T) {
 	assert.True(t, types.IsUUIDV4(*result))
 }
 
-func TestCreate_ItShouldResultAnErrorOnInvalidUsername(t *testing.T) {
-	result, err := createSut.Execute(test.NOT_VALID_USERNAME, test.VALID_HASH, test.VALID_TAGS)
+func TestRegister_ItShouldResultAnErrorOnInvalidUsername(t *testing.T) {
+	result, err := registerSut.Execute(test.NOT_VALID_USERNAME, test.VALID_HASH, test.VALID_TAGS)
 
 	assert.Nil(t, result)
 	assert.ErrorIs(t, err, types.ErrInvalidUsername)
@@ -31,24 +31,24 @@ func TestCreate_ItShouldResultAnErrorOnInvalidUsername(t *testing.T) {
 
 }
 
-func TestCreate_ItShouldResultAnErrorOnInvalidHash(t *testing.T) {
-	result, err := createSut.Execute(test.VALID_USERNAME, test.NOT_VALID_HASH, test.VALID_TAGS)
+func TestRegister_ItShouldResultAnErrorOnInvalidHash(t *testing.T) {
+	result, err := registerSut.Execute(test.VALID_USERNAME, test.NOT_VALID_HASH, test.VALID_TAGS)
 
 	assert.Nil(t, result)
 	assert.ErrorIs(t, err, types.ErrInvalidHash)
 	assert.False(t, createRepository.SaveHaveBeenCalled())
 }
 
-func TestCreate_ItShouldResultAnErrorOnInvalidTags(t *testing.T) {
-	result, err := createSut.Execute(test.VALID_USERNAME, test.VALID_HASH, test.NOT_VALID_TAGS)
+func TestRegister_ItShouldResultAnErrorOnInvalidTags(t *testing.T) {
+	result, err := registerSut.Execute(test.VALID_USERNAME, test.VALID_HASH, test.NOT_VALID_TAGS)
 
 	assert.Nil(t, result)
 	assert.ErrorIs(t, err, types.ErrInvalidTags)
 	assert.False(t, createRepository.SaveHaveBeenCalled())
 }
 
-func TestCreate_ItShouldResultAnErrorOnInvalidTagsAndUsername(t *testing.T) {
-	result, err := createSut.Execute(test.NOT_VALID_USERNAME, test.VALID_HASH, test.NOT_VALID_TAGS)
+func TestRegister_ItShouldResultAnErrorOnInvalidTagsAndUsername(t *testing.T) {
+	result, err := registerSut.Execute(test.NOT_VALID_USERNAME, test.VALID_HASH, test.NOT_VALID_TAGS)
 
 	assert.Nil(t, result)
 	assert.ErrorIs(t, err, types.ErrInvalidUsername)

@@ -6,11 +6,11 @@ import (
 )
 
 const (
-	minHashLength = 10
+	minHashLength = 8
 	maxHashLength = 100
 )
 
-var ErrInvalidHash = errors.New("invalid hash. Must be between 10 and 100 characters")
+var ErrInvalidHash = errors.New("invalid hash. Must be between 8 and 100 characters")
 
 type Hash struct {
 	value string
