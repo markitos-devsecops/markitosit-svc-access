@@ -2,10 +2,12 @@ package gapi_test
 
 import (
 	"context"
+	"markitoit-svc-golden/internal/domain/types"
 	"markitoit-svc-golden/internal/infrastructure/clients"
 	"markitoit-svc-golden/internal/infrastructure/gapi"
 	"markitoit-svc-golden/internal/test"
 	"net"
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -60,7 +62,7 @@ func TestCredentialServiceEndToEnd(t *testing.T) {
 	_, err = client.Update(t.Context(), &gapi.UpdateCredentialRequest{
 		Id:       registerResponse.Id,
 		Username: "updated-username@gmail.com",
-		Hash:     "updated-hash",
+		Hash:     strings.Repeat("x", types.HASH_HOW_MANY_CHARS),
 		Tags:     "updated,tag",
 	})
 	require.NoError(t, err)
@@ -68,7 +70,7 @@ func TestCredentialServiceEndToEnd(t *testing.T) {
 	credential, err := client.Get(t.Context(), &gapi.GetCredentialRequest{Id: registerResponse.Id})
 	require.NoError(t, err)
 	assert.Equal(t, "updated-username@gmail.com", credential.Username)
-	assert.Equal(t, "updated-hash", credential.Hash)
+	assert.Equal(t, strings.Repeat("x", types.HASH_HOW_MANY_CHARS), credential.Hash)
 	assert.Equal(t, "updated,tag", credential.Tags)
 
 	_, err = client.Delete(t.Context(), &gapi.DeleteCredentialRequest{Id: registerResponse.Id})

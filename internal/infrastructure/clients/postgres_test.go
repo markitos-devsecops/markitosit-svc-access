@@ -4,6 +4,7 @@ import (
 	"markitoit-svc-golden/internal/domain/models"
 	"markitoit-svc-golden/internal/domain/types"
 	"markitoit-svc-golden/internal/test"
+	"strings"
 	"testing"
 	"time"
 
@@ -34,7 +35,7 @@ func TestPostgresRepositoryUpdate(t *testing.T) {
 
 	username, err := types.NewUsername("updated-username@gmail.com")
 	assert.NoError(t, err)
-	hash, err := types.NewHash("updated-hash")
+	hash, err := types.NewHash(strings.Repeat("u", types.HASH_HOW_MANY_CHARS))
 	assert.NoError(t, err)
 	tags, err := types.NewTags("updated,tag")
 	assert.NoError(t, err)

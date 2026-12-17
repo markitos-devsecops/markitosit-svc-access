@@ -1,16 +1,13 @@
 package types
 
 import (
-	"errors"
+	"fmt"
 	"unicode/utf8"
 )
 
-const (
-	minHashLength = 8
-	maxHashLength = 100
-)
+var HASH_HOW_MANY_CHARS int = 60
 
-var ErrInvalidHash = errors.New("invalid hash. Must be between 8 and 100 characters")
+var ErrInvalidHash = fmt.Errorf("invalid hash. Must be %d characters", HASH_HOW_MANY_CHARS)
 
 type Hash struct {
 	value string
@@ -18,7 +15,7 @@ type Hash struct {
 
 func NewHash(value string) (Hash, error) {
 	length := utf8.RuneCountInString(value)
-	if length < minHashLength || length > maxHashLength {
+	if length < HASH_HOW_MANY_CHARS || length > HASH_HOW_MANY_CHARS {
 		return Hash{}, ErrInvalidHash
 	}
 

@@ -22,17 +22,17 @@ func NewLoginUseCase(repository contracts.Repository, hasher contracts.Hasher, t
 	}
 }
 
-func (c *LoginUseCase) Execute(username, hash string) (*string, error) {
+func (c *LoginUseCase) Execute(username, plainPassword string) (*string, error) {
 	validUsername, err := types.NewUsername(username)
 	if err != nil {
-		return nil, err
+		return nil, ErrUnauthorized
 	}
 	existing, err := c.repository.GetByUsername(&validUsername)
 	if err != nil {
-		return nil, err
+		return nil, ErrUnauthorized
 	}
 
-	if !c.hasher.CheckHash(existing.Hash.Value(), hash) {
+	if !c.hasher.CheckHash(existing.Hash.Value(), plainPassword) {
 		return nil, ErrUnauthorized
 	}
 
