@@ -32,10 +32,10 @@ type Server struct {
 	deleteUseCase   *application.DeleteUseCase
 }
 
-func NewServer(repository contracts.Repository) *Server {
+func NewServer(repository contracts.Repository, hasher contracts.Hasher) *Server {
 	return &Server{
 		repository:      repository,
-		registerUseCase: application.NewRegisterUseCase(repository),
+		registerUseCase: application.NewRegisterUseCase(repository, hasher),
 		updateUseCase:   application.NewUpdateUseCase(repository),
 		getUseCase:      application.NewGetUseCase(repository),
 		deleteUseCase:   application.NewDeleteUseCase(repository),

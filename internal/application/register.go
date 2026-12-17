@@ -8,16 +8,23 @@ import (
 
 type RegisterUseCase struct {
 	repository contracts.Repository
+	hasher     contracts.Hasher
 }
 
-func NewRegisterUseCase(repository contracts.Repository) *RegisterUseCase {
+func NewRegisterUseCase(repository contracts.Repository, hasher contracts.Hasher) *RegisterUseCase {
 	return &RegisterUseCase{
 		repository: repository,
+		hasher:     hasher,
 	}
 }
 
 func (c *RegisterUseCase) Execute(username, hash, tags string) (*string, error) {
-	resource, errs := models.NewCredential(username, hash, tags)
+	hashedPassword, err := c.hasher.Hash(hash)
+	if err != nil {
+		return nil, err
+	}
+
+	resource, errs := models.NewCredential(username, hashedPassword, tags)
 	if len(errs) > 0 {
 		return nil, errors.Join(errs...)
 	}

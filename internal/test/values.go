@@ -2,7 +2,7 @@ package test
 
 var VALID_USERNAME string = "test-username@gmail.com"
 var NOT_VALID_USERNAME string = "test-username-"
-var VALID_HASH string = "test-valid-hash"
+var VALID_HASH string = "abcdefgh"
 var NOT_VALID_HASH string = "a"
 var VALID_TAGS string = "tag1,tag2"
 var NOT_VALID_TAGS string = "n-"

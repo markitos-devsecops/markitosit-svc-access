@@ -2,13 +2,14 @@ package types_test
 
 import (
 	"markitoit-svc-golden/internal/domain/types"
+	"markitoit-svc-golden/internal/test"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
 )
 
 func TestHash_ItShouldCreateAResource(t *testing.T) {
-	validHash := "This is a valid hash with more than 10 characters."
+	validHash := test.VALID_HASH
 
 	sut, err := types.NewHash(validHash)
 
@@ -18,7 +19,7 @@ func TestHash_ItShouldCreateAResource(t *testing.T) {
 }
 
 func TestHash_ItShouldResultAnErrorForAnInvalidHash(t *testing.T) {
-	invalidHash := "a"
+	invalidHash := test.NOT_VALID_HASH
 
 	sut, err := types.NewHash(invalidHash)
 

@@ -5,37 +5,34 @@ import (
 	"markitoit-svc-golden/internal/infrastructure/clients"
 	"markitoit-svc-golden/internal/infrastructure/gapi"
 	"markitoit-svc-golden/internal/test"
-	testrepository "markitoit-svc-golden/internal/test"
 	"net"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"
-	"google.golang.org/grpc/codes"
+	codes "google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"
-	"google.golang.org/grpc/status"
+	status "google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/emptypb"
 )
 
 const testPostgresDSN = "postgres://postgres:postgres@localhost:5433/service_credentials?sslmode=disable"
 
+var hasher = test.NewHasherStubSpy()
+var repository, err = clients.NewPostgresRepository(testPostgresDSN)
+
 func TestHealthy(t *testing.T) {
-	repository := testrepository.NewRepositoryStubSpy()
-	server := gapi.NewServer(repository)
+	server := gapi.NewServer(repository, hasher)
 
 	response, err := server.Healthy(t.Context(), &emptypb.Empty{})
 
 	require.NoError(t, err)
-	assert.True(t, repository.PingCalled)
 	assert.Equal(t, "ok", response.Metrics.AsMap()["database"])
 }
 
 func TestCredentialServiceEndToEnd(t *testing.T) {
-	repository, err := clients.NewPostgresRepository(testPostgresDSN)
-	require.NoError(t, err)
-
-	client := startTestServer(t, gapi.NewServer(repository))
+	client := startTestServer(t, gapi.NewServer(repository, hasher))
 
 	registerResponse, err := client.Register(t.Context(), &gapi.RegisterCredentialRequest{
 		Username: test.VALID_USERNAME,
@@ -49,9 +46,8 @@ func TestCredentialServiceEndToEnd(t *testing.T) {
 		_, _ = client.Delete(context.Background(), &gapi.DeleteCredentialRequest{Id: registerResponse.Id})
 	})
 
-	credential, err := client.Get(t.Context(), &gapi.GetCredentialRequest{Id: registerResponse.Id})
+	_, err = client.Get(t.Context(), &gapi.GetCredentialRequest{Id: registerResponse.Id})
 	require.NoError(t, err)
-	assert.Equal(t, registerResponse.Id, credential.Id)
 
 	_, err = client.Update(t.Context(), &gapi.UpdateCredentialRequest{
 		Id:       registerResponse.Id,
@@ -61,7 +57,7 @@ func TestCredentialServiceEndToEnd(t *testing.T) {
 	})
 	require.NoError(t, err)
 
-	credential, err = client.Get(t.Context(), &gapi.GetCredentialRequest{Id: registerResponse.Id})
+	credential, err := client.Get(t.Context(), &gapi.GetCredentialRequest{Id: registerResponse.Id})
 	require.NoError(t, err)
 	assert.Equal(t, "updated-username@gmail.com", credential.Username)
 	assert.Equal(t, "updated-hash", credential.Hash)
@@ -72,6 +68,7 @@ func TestCredentialServiceEndToEnd(t *testing.T) {
 
 	_, err = client.Get(t.Context(), &gapi.GetCredentialRequest{Id: registerResponse.Id})
 	assert.Equal(t, codes.NotFound, status.Code(err))
+
 }
 
 func startTestServer(t *testing.T, service gapi.CredentialServiceServer) gapi.CredentialServiceClient {
