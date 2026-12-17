@@ -11,5 +11,6 @@ type Repository interface {
 	Save(model *models.Credential) error
 	Update(model *models.Credential) error
 	Get(id *types.Id) (*models.Credential, error)
+	GetByUsername(username *types.Username) (*models.Credential, error)
 	Delete(id *types.Id) error
 }

@@ -16,6 +16,6 @@ func (h *BCryptHasher) Hash(password string) (string, error) {
 	return string(hashedPassword), nil
 }
 
-func (h *BCryptHasher) Compare(hash string, password string) bool {
-	return bcrypt.CompareHashAndPassword([]byte(hash), []byte(password)) == nil
+func (h *BCryptHasher) CheckHash(hash, plain string) bool {
+	return bcrypt.CompareHashAndPassword([]byte(hash), []byte(plain)) == nil
 }

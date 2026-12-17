@@ -119,6 +119,23 @@ func (r *PostgresRepository) Get(id *types.Id) (*models.Credential, error) {
 	return entity.toDomain()
 }
 
+func (r *PostgresRepository) GetByUsername(username *types.Username) (*models.Credential, error) {
+	if username == nil {
+		return nil, types.ErrInvalidUsername
+	}
+
+	var entity credentialEntity
+	if err := r.db.Where("username = ?", username.Value()).First(&entity).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, ErrRecordNotFound
+		}
+
+		return nil, ErrNoRowsAffected
+	}
+
+	return entity.toDomain()
+}
+
 func (r *PostgresRepository) Delete(id *types.Id) error {
 	if id == nil {
 		return ErrIdRequired

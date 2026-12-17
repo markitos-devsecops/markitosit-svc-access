@@ -19,7 +19,7 @@ import (
 
 const testPostgresDSN = "postgres://postgres:postgres@localhost:5433/service_credentials?sslmode=disable"
 
-var hasher = test.NewHasherStubSpy()
+var hasher = clients.NewBCryptHasher()
 var repository, err = clients.NewPostgresRepository(testPostgresDSN)
 
 func TestHealthy(t *testing.T) {

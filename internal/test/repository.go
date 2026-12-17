@@ -9,22 +9,22 @@ import (
 )
 
 type RepositoryStubSpy struct {
-	PingCalled   bool
-	SaveCalled   bool
-	UpdateCalled bool
-	GetCalled    bool
-	DeleteCalled bool
-	ListCalled   bool
+	PingCalled          bool
+	SaveCalled          bool
+	UpdateCalled        bool
+	GetCalled           bool
+	DeleteCalled        bool
+	GetByUsernameCalled bool
 }
 
 func NewRepositoryStubSpy() *RepositoryStubSpy {
 	return &RepositoryStubSpy{
-		PingCalled:   false,
-		SaveCalled:   false,
-		UpdateCalled: false,
-		GetCalled:    false,
-		DeleteCalled: false,
-		ListCalled:   false,
+		PingCalled:          false,
+		SaveCalled:          false,
+		UpdateCalled:        false,
+		GetCalled:           false,
+		DeleteCalled:        false,
+		GetByUsernameCalled: false,
 	}
 }
 
@@ -91,18 +91,18 @@ func (r *RepositoryStubSpy) DeleteHaveBeenCalled() bool {
 	return result
 }
 
-func (r *RepositoryStubSpy) ListByUserId(userId *types.Id) ([]*models.Credential, error) {
-	r.ListCalled = true
+func (r *RepositoryStubSpy) GetByUsername(username *types.Username) (*models.Credential, error) {
+	r.GetByUsernameCalled = true
 
 	resource, _ := models.NewExistingCredential(VALID_ID, VALID_USERNAME, VALID_HASH, VALID_TAGS, time.Now(), time.Now())
 
-	return []*models.Credential{resource}, nil
+	return resource, nil
 }
 
-func (r *RepositoryStubSpy) ListHaveBeenCalled() bool {
-	result := r.ListCalled
+func (r *RepositoryStubSpy) GetByUsernameHaveBeenCalled() bool {
+	result := r.GetByUsernameCalled
 
-	r.ListCalled = false
+	r.GetByUsernameCalled = false
 
 	return result
 }

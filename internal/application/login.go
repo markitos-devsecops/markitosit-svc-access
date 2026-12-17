@@ -1,0 +1,45 @@
+package application
+
+import (
+	"errors"
+	"markitoit-svc-golden/internal/domain/contracts"
+	"markitoit-svc-golden/internal/domain/types"
+)
+
+var ErrUnauthorized error = errors.New("Invalid credentials")
+
+type LoginUseCase struct {
+	repository contracts.Repository
+	hasher     contracts.Hasher
+	tokener    contracts.Tokener
+}
+
+func NewLoginUseCase(repository contracts.Repository, hasher contracts.Hasher, tokener contracts.Tokener) *LoginUseCase {
+	return &LoginUseCase{
+		repository: repository,
+		hasher:     hasher,
+		tokener:    tokener,
+	}
+}
+
+func (c *LoginUseCase) Execute(username, hash string) (*string, error) {
+	validUsername, err := types.NewUsername(username)
+	if err != nil {
+		return nil, err
+	}
+	existing, err := c.repository.GetByUsername(&validUsername)
+	if err != nil {
+		return nil, err
+	}
+
+	if !c.hasher.CheckHash(existing.Hash.Value(), hash) {
+		return nil, ErrUnauthorized
+	}
+
+	result, err := c.tokener.GenerateToken()
+	if err != nil {
+		return nil, ErrUnauthorized
+	}
+
+	return &result, nil
+}
