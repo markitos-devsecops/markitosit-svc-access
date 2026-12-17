@@ -2,9 +2,9 @@ package test
 
 import (
 	"context"
-	"degops-svc-golden/internal/domain/models"
-	"degops-svc-golden/internal/domain/types"
 	"errors"
+	"markitoit-svc-golden/internal/domain/models"
+	"markitoit-svc-golden/internal/domain/types"
 	"time"
 )
 
@@ -33,7 +33,7 @@ func (r *RepositoryStubSpy) Ping(ctx context.Context) error {
 	return nil
 }
 
-func (r *RepositoryStubSpy) Save(model *models.Change) error {
+func (r *RepositoryStubSpy) Save(model *models.Credential) error {
 	r.SaveCalled = true
 	return nil
 }
@@ -46,7 +46,7 @@ func (r *RepositoryStubSpy) SaveHaveBeenCalled() bool {
 	return result
 }
 
-func (r *RepositoryStubSpy) Update(model *models.Change) error {
+func (r *RepositoryStubSpy) Update(model *models.Credential) error {
 	r.UpdateCalled = true
 	return nil
 }
@@ -59,10 +59,10 @@ func (r *RepositoryStubSpy) UpdateHaveBeenCalled() bool {
 	return result
 }
 
-func (r *RepositoryStubSpy) Get(id *types.Id) (*models.Change, error) {
+func (r *RepositoryStubSpy) Get(id *types.Id) (*models.Credential, error) {
 	r.GetCalled = true
 
-	resource, errs := models.NewExistingChange(VALID_ID, VALID_USER_ID, VALID_SLUG, VALID_DESCRIPTION, VALID_TAGS, time.Now(), time.Now())
+	resource, errs := models.NewExistingCredential(VALID_ID, VALID_USERNAME, VALID_HASH, VALID_TAGS, time.Now(), time.Now())
 	if len(errs) > 0 {
 		return nil, errors.Join(errs...)
 	}
@@ -91,12 +91,12 @@ func (r *RepositoryStubSpy) DeleteHaveBeenCalled() bool {
 	return result
 }
 
-func (r *RepositoryStubSpy) ListByUserId(userId *types.Id) ([]*models.Change, error) {
+func (r *RepositoryStubSpy) ListByUserId(userId *types.Id) ([]*models.Credential, error) {
 	r.ListCalled = true
 
-	resource, _ := models.NewExistingChange(VALID_ID, VALID_USER_ID, VALID_SLUG, VALID_DESCRIPTION, VALID_TAGS, time.Now(), time.Now())
+	resource, _ := models.NewExistingCredential(VALID_ID, VALID_USERNAME, VALID_HASH, VALID_TAGS, time.Now(), time.Now())
 
-	return []*models.Change{resource}, nil
+	return []*models.Credential{resource}, nil
 }
 
 func (r *RepositoryStubSpy) ListHaveBeenCalled() bool {

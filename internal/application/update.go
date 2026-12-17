@@ -1,9 +1,9 @@
 package application
 
 import (
-	"degops-svc-golden/internal/domain/persistence"
-	"degops-svc-golden/internal/domain/types"
 	"errors"
+	"markitoit-svc-golden/internal/domain/persistence"
+	"markitoit-svc-golden/internal/domain/types"
 	"time"
 )
 
@@ -17,7 +17,7 @@ func NewUpdateUseCase(repository persistence.Repository) *UpdateUseCase {
 	}
 }
 
-func (c *UpdateUseCase) Execute(id, slug, description, tags string) error {
+func (c *UpdateUseCase) Execute(id, username, description, tags string) error {
 	validId, err := types.NewId(id)
 	if err != nil {
 		return err
@@ -28,12 +28,12 @@ func (c *UpdateUseCase) Execute(id, slug, description, tags string) error {
 	}
 
 	var errs []error
-	validSlug, err := types.NewSlug(slug)
+	validUsername, err := types.NewUsername(username)
 	if err != nil {
 		errs = append(errs, err)
 	}
 
-	validDescription, err := types.NewDescription(description)
+	validHash, err := types.NewHash(description)
 	if err != nil {
 		errs = append(errs, err)
 	}
@@ -44,8 +44,8 @@ func (c *UpdateUseCase) Execute(id, slug, description, tags string) error {
 	}
 
 	resource.UpdatedAt = time.Now()
-	resource.Name = validSlug
-	resource.Description = validDescription
+	resource.Username = validUsername
+	resource.Hash = validHash
 	resource.Tags = validTags
 
 	if len(errs) > 0 {

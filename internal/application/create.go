@@ -1,9 +1,9 @@
 package application
 
 import (
-	"degops-svc-golden/internal/domain/models"
-	"degops-svc-golden/internal/domain/persistence"
 	"errors"
+	"markitoit-svc-golden/internal/domain/models"
+	"markitoit-svc-golden/internal/domain/persistence"
 )
 
 type CreateUseCase struct {
@@ -16,8 +16,8 @@ func NewCreateUseCase(repository persistence.Repository) *CreateUseCase {
 	}
 }
 
-func (c *CreateUseCase) Execute(userId, slug, description, tags string) (*string, error) {
-	resource, errs := models.NewChange(userId, slug, description, tags)
+func (c *CreateUseCase) Execute(username, hash, tags string) (*string, error) {
+	resource, errs := models.NewCredential(username, hash, tags)
 	if len(errs) > 0 {
 		return nil, errors.Join(errs...)
 	}

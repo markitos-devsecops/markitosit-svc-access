@@ -1,4 +1,4 @@
-module degops-svc-golden
+module markitoit-svc-golden
 
 go 1.27.5
 

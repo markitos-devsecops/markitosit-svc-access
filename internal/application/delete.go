@@ -1,8 +1,8 @@
 package application
 
 import (
-	"degops-svc-golden/internal/domain/persistence"
-	"degops-svc-golden/internal/domain/types"
+	"markitoit-svc-golden/internal/domain/persistence"
+	"markitoit-svc-golden/internal/domain/types"
 )
 
 type DeleteUseCase struct {

@@ -2,10 +2,10 @@ package clients
 
 import (
 	"context"
-	"degops-svc-golden/internal/domain/models"
-	"degops-svc-golden/internal/domain/persistence"
-	"degops-svc-golden/internal/domain/types"
 	"errors"
+	"markitoit-svc-golden/internal/domain/models"
+	"markitoit-svc-golden/internal/domain/persistence"
+	"markitoit-svc-golden/internal/domain/types"
 	"strings"
 	"time"
 
@@ -27,18 +27,17 @@ type PostgresRepository struct {
 	db *gorm.DB
 }
 
-type changeEntity struct {
-	ID          string    `gorm:"column:id;primaryKey;type:uuid"`
-	UserID      string    `gorm:"column:user_id;not null;index"`
-	Name        string    `gorm:"column:name;not null"`
-	Description string    `gorm:"column:description;not null"`
-	Tags        string    `gorm:"column:tags;not null"`
-	CreatedAt   time.Time `gorm:"column:created_at;not null"`
-	UpdatedAt   time.Time `gorm:"column:updated_at;not null"`
+type credentialEntity struct {
+	ID        string    `gorm:"column:id;primaryKey;type:uuid"`
+	Username  string    `gorm:"column:username;not null"`
+	Hash      string    `gorm:"column:hash;not null"`
+	Tags      string    `gorm:"column:tags;not null"`
+	CreatedAt time.Time `gorm:"column:created_at;not null"`
+	UpdatedAt time.Time `gorm:"column:updated_at;not null"`
 }
 
-func (changeEntity) TableName() string {
-	return "changes"
+func (credentialEntity) TableName() string {
+	return "credentials"
 }
 
 func NewPostgresRepository(dsn string) (*PostgresRepository, error) {
@@ -51,7 +50,7 @@ func NewPostgresRepository(dsn string) (*PostgresRepository, error) {
 		return nil, err
 	}
 
-	if err := db.AutoMigrate(&changeEntity{}); err != nil {
+	if err := db.AutoMigrate(&credentialEntity{}); err != nil {
 		return nil, err
 	}
 
@@ -67,8 +66,8 @@ func (r *PostgresRepository) Ping(ctx context.Context) error {
 	return sqlDB.PingContext(ctx)
 }
 
-func (r *PostgresRepository) Save(model *models.Change) error {
-	entity, err := newChangeEntity(model)
+func (r *PostgresRepository) Save(model *models.Credential) error {
+	entity, err := newCredentialEntity(model)
 	if err != nil {
 		return err
 	}
@@ -76,19 +75,19 @@ func (r *PostgresRepository) Save(model *models.Change) error {
 	return r.db.Create(entity).Error
 }
 
-func (r *PostgresRepository) Update(model *models.Change) error {
-	entity, err := newChangeEntity(model)
+func (r *PostgresRepository) Update(model *models.Credential) error {
+	entity, err := newCredentialEntity(model)
 	if err != nil {
 		return err
 	}
 
-	result := r.db.Model(&changeEntity{}).
+	result := r.db.Model(&credentialEntity{}).
 		Where("id = ?", entity.ID).
 		Updates(map[string]any{
-			"name":        entity.Name,
-			"description": entity.Description,
-			"tags":        entity.Tags,
-			"updated_at":  entity.UpdatedAt,
+			"username":   entity.Username,
+			"hash":       entity.Hash,
+			"tags":       entity.Tags,
+			"updated_at": entity.UpdatedAt,
 		})
 	if result.Error != nil {
 		return result.Error
@@ -103,12 +102,12 @@ func (r *PostgresRepository) Update(model *models.Change) error {
 	return nil
 }
 
-func (r *PostgresRepository) Get(id *types.Id) (*models.Change, error) {
+func (r *PostgresRepository) Get(id *types.Id) (*models.Credential, error) {
 	if id == nil {
 		return nil, ErrIdRequired
 	}
 
-	var entity changeEntity
+	var entity credentialEntity
 	if err := r.db.Where("id = ?", id.Value()).First(&entity).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, ErrRecordNotFound
@@ -125,7 +124,7 @@ func (r *PostgresRepository) Delete(id *types.Id) error {
 		return ErrIdRequired
 	}
 
-	result := r.db.Where("id = ?", id.Value()).Delete(&changeEntity{})
+	result := r.db.Where("id = ?", id.Value()).Delete(&credentialEntity{})
 	if result.Error != nil {
 		return result.Error
 	}
@@ -139,50 +138,26 @@ func (r *PostgresRepository) Delete(id *types.Id) error {
 	return nil
 }
 
-func (r *PostgresRepository) ListByUserId(userId *types.Id) ([]*models.Change, error) {
-	if userId == nil {
-		return nil, ErrIdRequired
-	}
-
-	var entities []changeEntity
-	if err := r.db.Where("user_id = ?", userId.Value()).Order("created_at DESC").Find(&entities).Error; err != nil {
-		return nil, err
-	}
-
-	result := make([]*models.Change, 0, len(entities))
-	for _, entity := range entities {
-		model, err := entity.toDomain()
-		if err != nil {
-			return nil, err
-		}
-		result = append(result, model)
-	}
-
-	return result, nil
-}
-
-func newChangeEntity(model *models.Change) (*changeEntity, error) {
+func newCredentialEntity(model *models.Credential) (*credentialEntity, error) {
 	if model == nil {
 		return nil, ErrModelRequired
 	}
 
-	return &changeEntity{
-		ID:          model.Id.Value(),
-		UserID:      model.UserId.Value(),
-		Name:        model.Name.Value(),
-		Description: model.Description.Value(),
-		Tags:        model.Tags.String(),
-		CreatedAt:   model.CreatedAt,
-		UpdatedAt:   model.UpdatedAt,
+	return &credentialEntity{
+		ID:        model.Id.Value(),
+		Username:  model.Username.Value(),
+		Hash:      model.Hash.Value(),
+		Tags:      model.Tags.String(),
+		CreatedAt: model.CreatedAt,
+		UpdatedAt: model.UpdatedAt,
 	}, nil
 }
 
-func (e changeEntity) toDomain() (*models.Change, error) {
-	model, errs := models.NewExistingChange(
+func (e credentialEntity) toDomain() (*models.Credential, error) {
+	model, errs := models.NewExistingCredential(
 		e.ID,
-		e.UserID,
-		e.Name,
-		e.Description,
+		e.Username,
+		e.Hash,
 		e.Tags,
 		e.CreatedAt,
 		e.UpdatedAt,

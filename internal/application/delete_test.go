@@ -1,9 +1,9 @@
 package application_test
 
 import (
-	"degops-svc-golden/internal/application"
-	"degops-svc-golden/internal/domain/types"
-	"degops-svc-golden/internal/test"
+	"markitoit-svc-golden/internal/application"
+	"markitoit-svc-golden/internal/domain/types"
+	"markitoit-svc-golden/internal/test"
 	"testing"
 
 	"github.com/stretchr/testify/assert"

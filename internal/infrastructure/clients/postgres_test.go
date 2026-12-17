@@ -1,20 +1,20 @@
 package clients
 
 import (
-	"degops-svc-golden/internal/domain/models"
-	"degops-svc-golden/internal/domain/types"
-	"degops-svc-golden/internal/test"
+	"markitoit-svc-golden/internal/domain/models"
+	"markitoit-svc-golden/internal/domain/types"
+	"markitoit-svc-golden/internal/test"
 	"testing"
 	"time"
 
 	"github.com/stretchr/testify/assert"
 )
 
-const testPostgresDSN = "postgres://postgres:postgres@localhost:5432/service_changes?sslmode=disable"
+const testPostgresDSN = "postgres://postgres:postgres@localhost:5433/service_credentials?sslmode=disable"
 
 func TestPostgresRepositorySave(t *testing.T) {
 	repository := newTestRepository(t)
-	model := newTestChange(t)
+	model := newTestCredential(t)
 	t.Cleanup(func() {
 		_ = repository.Delete(&model.Id)
 	})
@@ -26,20 +26,20 @@ func TestPostgresRepositorySave(t *testing.T) {
 
 func TestPostgresRepositoryUpdate(t *testing.T) {
 	repository := newTestRepository(t)
-	model := newTestChange(t)
+	model := newTestCredential(t)
 	t.Cleanup(func() {
 		_ = repository.Delete(&model.Id)
 	})
 	assert.NoError(t, repository.Save(model))
 
-	name, err := types.NewSlug("updated-slug")
+	username, err := types.NewUsername("updated-username@gmail.com")
 	assert.NoError(t, err)
-	description, err := types.NewDescription("updated-description")
+	hash, err := types.NewHash("updated-hash")
 	assert.NoError(t, err)
 	tags, err := types.NewTags("updated,tag")
 	assert.NoError(t, err)
-	model.Name = name
-	model.Description = description
+	model.Username = username
+	model.Hash = hash
 	model.Tags = tags
 	model.UpdatedAt = time.Now()
 
@@ -48,14 +48,14 @@ func TestPostgresRepositoryUpdate(t *testing.T) {
 
 	assert.NoError(t, err)
 	assert.NoError(t, getErr)
-	assert.Equal(t, model.Name.Value(), result.Name.Value())
-	assert.Equal(t, model.Description.Value(), result.Description.Value())
+	assert.Equal(t, model.Username.Value(), result.Username.Value())
+	assert.Equal(t, model.Hash.Value(), result.Hash.Value())
 	assert.Equal(t, model.Tags.String(), result.Tags.String())
 }
 
 func TestPostgresRepositoryGet(t *testing.T) {
 	repository := newTestRepository(t)
-	model := newTestChange(t)
+	model := newTestCredential(t)
 	t.Cleanup(func() {
 		_ = repository.Delete(&model.Id)
 	})
@@ -65,15 +65,14 @@ func TestPostgresRepositoryGet(t *testing.T) {
 
 	assert.NoError(t, err)
 	assert.Equal(t, model.Id.Value(), result.Id.Value())
-	assert.Equal(t, model.UserId.Value(), result.UserId.Value())
-	assert.Equal(t, model.Name.Value(), result.Name.Value())
-	assert.Equal(t, model.Description.Value(), result.Description.Value())
+	assert.Equal(t, model.Username.Value(), result.Username.Value())
+	assert.Equal(t, model.Hash.Value(), result.Hash.Value())
 	assert.Equal(t, model.Tags.String(), result.Tags.String())
 }
 
 func TestPostgresRepositoryDelete(t *testing.T) {
 	repository := newTestRepository(t)
-	model := newTestChange(t)
+	model := newTestCredential(t)
 	assert.NoError(t, repository.Save(model))
 
 	err := repository.Delete(&model.Id)
@@ -81,21 +80,6 @@ func TestPostgresRepositoryDelete(t *testing.T) {
 
 	assert.NoError(t, err)
 	assert.ErrorIs(t, getErr, ErrRecordNotFound)
-}
-
-func TestPostgresRepositoryListByUserId(t *testing.T) {
-	repository := newTestRepository(t)
-	model := newTestChange(t)
-	t.Cleanup(func() {
-		_ = repository.Delete(&model.Id)
-	})
-	assert.NoError(t, repository.Save(model))
-
-	result, err := repository.ListByUserId(&model.UserId)
-
-	assert.NoError(t, err)
-	assert.NotEmpty(t, result)
-	assert.Equal(t, model.Id.Value(), result[0].Id.Value())
 }
 
 func newTestRepository(t *testing.T) *PostgresRepository {
@@ -107,13 +91,12 @@ func newTestRepository(t *testing.T) *PostgresRepository {
 	return repository
 }
 
-func newTestChange(t *testing.T) *models.Change {
+func newTestCredential(t *testing.T) *models.Credential {
 	t.Helper()
 
-	model, errs := models.NewChange(
-		test.VALID_USER_ID,
-		test.VALID_SLUG,
-		test.VALID_DESCRIPTION,
+	model, errs := models.NewCredential(
+		test.VALID_USERNAME,
+		test.VALID_HASH,
 		test.VALID_TAGS,
 	)
 	assert.Empty(t, errs)

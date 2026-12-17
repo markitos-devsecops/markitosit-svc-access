@@ -24,12 +24,11 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type Change struct {
+type Credential struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	UserId        string                 `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Description   string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	Username      string                 `protobuf:"bytes,3,opt,name=username,proto3" json:"username,omitempty"`
+	Hash          string                 `protobuf:"bytes,4,opt,name=hash,proto3" json:"hash,omitempty"`
 	Tags          string                 `protobuf:"bytes,5,opt,name=tags,proto3" json:"tags,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
@@ -37,20 +36,20 @@ type Change struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *Change) Reset() {
-	*x = Change{}
+func (x *Credential) Reset() {
+	*x = Credential{}
 	mi := &file_model_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *Change) String() string {
+func (x *Credential) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*Change) ProtoMessage() {}
+func (*Credential) ProtoMessage() {}
 
-func (x *Change) ProtoReflect() protoreflect.Message {
+func (x *Credential) ProtoReflect() protoreflect.Message {
 	mi := &file_model_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -62,84 +61,76 @@ func (x *Change) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use Change.ProtoReflect.Descriptor instead.
-func (*Change) Descriptor() ([]byte, []int) {
+// Deprecated: Use Credential.ProtoReflect.Descriptor instead.
+func (*Credential) Descriptor() ([]byte, []int) {
 	return file_model_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *Change) GetId() string {
+func (x *Credential) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *Change) GetUserId() string {
+func (x *Credential) GetUsername() string {
 	if x != nil {
-		return x.UserId
+		return x.Username
 	}
 	return ""
 }
 
-func (x *Change) GetName() string {
+func (x *Credential) GetHash() string {
 	if x != nil {
-		return x.Name
+		return x.Hash
 	}
 	return ""
 }
 
-func (x *Change) GetDescription() string {
-	if x != nil {
-		return x.Description
-	}
-	return ""
-}
-
-func (x *Change) GetTags() string {
+func (x *Credential) GetTags() string {
 	if x != nil {
 		return x.Tags
 	}
 	return ""
 }
 
-func (x *Change) GetCreatedAt() *timestamppb.Timestamp {
+func (x *Credential) GetCreatedAt() *timestamppb.Timestamp {
 	if x != nil {
 		return x.CreatedAt
 	}
 	return nil
 }
 
-func (x *Change) GetUpdatedAt() *timestamppb.Timestamp {
+func (x *Credential) GetUpdatedAt() *timestamppb.Timestamp {
 	if x != nil {
 		return x.UpdatedAt
 	}
 	return nil
 }
 
-type CreateChangeRequest struct {
+type CreateCredentialRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	Username      string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
+	Hash          string                 `protobuf:"bytes,3,opt,name=hash,proto3" json:"hash,omitempty"`
 	Tags          string                 `protobuf:"bytes,4,opt,name=tags,proto3" json:"tags,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *CreateChangeRequest) Reset() {
-	*x = CreateChangeRequest{}
+func (x *CreateCredentialRequest) Reset() {
+	*x = CreateCredentialRequest{}
 	mi := &file_model_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *CreateChangeRequest) String() string {
+func (x *CreateCredentialRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*CreateChangeRequest) ProtoMessage() {}
+func (*CreateCredentialRequest) ProtoMessage() {}
 
-func (x *CreateChangeRequest) ProtoReflect() protoreflect.Message {
+func (x *CreateCredentialRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_model_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -151,60 +142,53 @@ func (x *CreateChangeRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use CreateChangeRequest.ProtoReflect.Descriptor instead.
-func (*CreateChangeRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use CreateCredentialRequest.ProtoReflect.Descriptor instead.
+func (*CreateCredentialRequest) Descriptor() ([]byte, []int) {
 	return file_model_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *CreateChangeRequest) GetUserId() string {
+func (x *CreateCredentialRequest) GetUsername() string {
 	if x != nil {
-		return x.UserId
+		return x.Username
 	}
 	return ""
 }
 
-func (x *CreateChangeRequest) GetName() string {
+func (x *CreateCredentialRequest) GetHash() string {
 	if x != nil {
-		return x.Name
+		return x.Hash
 	}
 	return ""
 }
 
-func (x *CreateChangeRequest) GetDescription() string {
-	if x != nil {
-		return x.Description
-	}
-	return ""
-}
-
-func (x *CreateChangeRequest) GetTags() string {
+func (x *CreateCredentialRequest) GetTags() string {
 	if x != nil {
 		return x.Tags
 	}
 	return ""
 }
 
-type CreateChangeResponse struct {
+type CreateCredentialResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *CreateChangeResponse) Reset() {
-	*x = CreateChangeResponse{}
+func (x *CreateCredentialResponse) Reset() {
+	*x = CreateCredentialResponse{}
 	mi := &file_model_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *CreateChangeResponse) String() string {
+func (x *CreateCredentialResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*CreateChangeResponse) ProtoMessage() {}
+func (*CreateCredentialResponse) ProtoMessage() {}
 
-func (x *CreateChangeResponse) ProtoReflect() protoreflect.Message {
+func (x *CreateCredentialResponse) ProtoReflect() protoreflect.Message {
 	mi := &file_model_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -216,42 +200,42 @@ func (x *CreateChangeResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use CreateChangeResponse.ProtoReflect.Descriptor instead.
-func (*CreateChangeResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use CreateCredentialResponse.ProtoReflect.Descriptor instead.
+func (*CreateCredentialResponse) Descriptor() ([]byte, []int) {
 	return file_model_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *CreateChangeResponse) GetId() string {
+func (x *CreateCredentialResponse) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-type UpdateChangeRequest struct {
+type UpdateCredentialRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	Username      string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
+	Hash          string                 `protobuf:"bytes,3,opt,name=hash,proto3" json:"hash,omitempty"`
 	Tags          string                 `protobuf:"bytes,4,opt,name=tags,proto3" json:"tags,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *UpdateChangeRequest) Reset() {
-	*x = UpdateChangeRequest{}
+func (x *UpdateCredentialRequest) Reset() {
+	*x = UpdateCredentialRequest{}
 	mi := &file_model_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *UpdateChangeRequest) String() string {
+func (x *UpdateCredentialRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*UpdateChangeRequest) ProtoMessage() {}
+func (*UpdateCredentialRequest) ProtoMessage() {}
 
-func (x *UpdateChangeRequest) ProtoReflect() protoreflect.Message {
+func (x *UpdateCredentialRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_model_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -263,60 +247,60 @@ func (x *UpdateChangeRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use UpdateChangeRequest.ProtoReflect.Descriptor instead.
-func (*UpdateChangeRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use UpdateCredentialRequest.ProtoReflect.Descriptor instead.
+func (*UpdateCredentialRequest) Descriptor() ([]byte, []int) {
 	return file_model_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *UpdateChangeRequest) GetId() string {
+func (x *UpdateCredentialRequest) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *UpdateChangeRequest) GetName() string {
+func (x *UpdateCredentialRequest) GetUsername() string {
 	if x != nil {
-		return x.Name
+		return x.Username
 	}
 	return ""
 }
 
-func (x *UpdateChangeRequest) GetDescription() string {
+func (x *UpdateCredentialRequest) GetHash() string {
 	if x != nil {
-		return x.Description
+		return x.Hash
 	}
 	return ""
 }
 
-func (x *UpdateChangeRequest) GetTags() string {
+func (x *UpdateCredentialRequest) GetTags() string {
 	if x != nil {
 		return x.Tags
 	}
 	return ""
 }
 
-type GetChangeRequest struct {
+type GetCredentialRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GetChangeRequest) Reset() {
-	*x = GetChangeRequest{}
+func (x *GetCredentialRequest) Reset() {
+	*x = GetCredentialRequest{}
 	mi := &file_model_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GetChangeRequest) String() string {
+func (x *GetCredentialRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GetChangeRequest) ProtoMessage() {}
+func (*GetCredentialRequest) ProtoMessage() {}
 
-func (x *GetChangeRequest) ProtoReflect() protoreflect.Message {
+func (x *GetCredentialRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_model_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -328,39 +312,39 @@ func (x *GetChangeRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GetChangeRequest.ProtoReflect.Descriptor instead.
-func (*GetChangeRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use GetCredentialRequest.ProtoReflect.Descriptor instead.
+func (*GetCredentialRequest) Descriptor() ([]byte, []int) {
 	return file_model_proto_rawDescGZIP(), []int{4}
 }
 
-func (x *GetChangeRequest) GetId() string {
+func (x *GetCredentialRequest) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-type DeleteChangeRequest struct {
+type DeleteCredentialRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *DeleteChangeRequest) Reset() {
-	*x = DeleteChangeRequest{}
+func (x *DeleteCredentialRequest) Reset() {
+	*x = DeleteCredentialRequest{}
 	mi := &file_model_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *DeleteChangeRequest) String() string {
+func (x *DeleteCredentialRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*DeleteChangeRequest) ProtoMessage() {}
+func (*DeleteCredentialRequest) ProtoMessage() {}
 
-func (x *DeleteChangeRequest) ProtoReflect() protoreflect.Message {
+func (x *DeleteCredentialRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_model_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -372,39 +356,39 @@ func (x *DeleteChangeRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use DeleteChangeRequest.ProtoReflect.Descriptor instead.
-func (*DeleteChangeRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use DeleteCredentialRequest.ProtoReflect.Descriptor instead.
+func (*DeleteCredentialRequest) Descriptor() ([]byte, []int) {
 	return file_model_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *DeleteChangeRequest) GetId() string {
+func (x *DeleteCredentialRequest) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-type ListChangesByUserRequest struct {
+type ListCredentialsByUserRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ListChangesByUserRequest) Reset() {
-	*x = ListChangesByUserRequest{}
+func (x *ListCredentialsByUserRequest) Reset() {
+	*x = ListCredentialsByUserRequest{}
 	mi := &file_model_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ListChangesByUserRequest) String() string {
+func (x *ListCredentialsByUserRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ListChangesByUserRequest) ProtoMessage() {}
+func (*ListCredentialsByUserRequest) ProtoMessage() {}
 
-func (x *ListChangesByUserRequest) ProtoReflect() protoreflect.Message {
+func (x *ListCredentialsByUserRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_model_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -416,39 +400,39 @@ func (x *ListChangesByUserRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ListChangesByUserRequest.ProtoReflect.Descriptor instead.
-func (*ListChangesByUserRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use ListCredentialsByUserRequest.ProtoReflect.Descriptor instead.
+func (*ListCredentialsByUserRequest) Descriptor() ([]byte, []int) {
 	return file_model_proto_rawDescGZIP(), []int{6}
 }
 
-func (x *ListChangesByUserRequest) GetUserId() string {
+func (x *ListCredentialsByUserRequest) GetUserId() string {
 	if x != nil {
 		return x.UserId
 	}
 	return ""
 }
 
-type ListChangesByUserResponse struct {
+type ListCredentialsByUserResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Changes       []*Change              `protobuf:"bytes,1,rep,name=changes,proto3" json:"changes,omitempty"`
+	Credentials   []*Credential          `protobuf:"bytes,1,rep,name=credentials,proto3" json:"credentials,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ListChangesByUserResponse) Reset() {
-	*x = ListChangesByUserResponse{}
+func (x *ListCredentialsByUserResponse) Reset() {
+	*x = ListCredentialsByUserResponse{}
 	mi := &file_model_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ListChangesByUserResponse) String() string {
+func (x *ListCredentialsByUserResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ListChangesByUserResponse) ProtoMessage() {}
+func (*ListCredentialsByUserResponse) ProtoMessage() {}
 
-func (x *ListChangesByUserResponse) ProtoReflect() protoreflect.Message {
+func (x *ListCredentialsByUserResponse) ProtoReflect() protoreflect.Message {
 	mi := &file_model_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -460,14 +444,14 @@ func (x *ListChangesByUserResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ListChangesByUserResponse.ProtoReflect.Descriptor instead.
-func (*ListChangesByUserResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use ListCredentialsByUserResponse.ProtoReflect.Descriptor instead.
+func (*ListCredentialsByUserResponse) Descriptor() ([]byte, []int) {
 	return file_model_proto_rawDescGZIP(), []int{7}
 }
 
-func (x *ListChangesByUserResponse) GetChanges() []*Change {
+func (x *ListCredentialsByUserResponse) GetCredentials() []*Credential {
 	if x != nil {
-		return x.Changes
+		return x.Credentials
 	}
 	return nil
 }
@@ -520,47 +504,44 @@ var File_model_proto protoreflect.FileDescriptor
 
 const file_model_proto_rawDesc = "" +
 	"\n" +
-	"\vmodel.proto\x12\x11degops.svc.golden\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xf1\x01\n" +
-	"\x06Change\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
-	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x12\n" +
-	"\x04name\x18\x03 \x01(\tR\x04name\x12 \n" +
-	"\vdescription\x18\x04 \x01(\tR\vdescription\x12\x12\n" +
+	"\vmodel.proto\x12\x14markitoit.svc.golden\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xd6\x01\n" +
+	"\n" +
+	"Credential\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
+	"\busername\x18\x03 \x01(\tR\busername\x12\x12\n" +
+	"\x04hash\x18\x04 \x01(\tR\x04hash\x12\x12\n" +
 	"\x04tags\x18\x05 \x01(\tR\x04tags\x129\n" +
 	"\n" +
 	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"x\n" +
-	"\x13CreateChangeRequest\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
-	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
+	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"]\n" +
+	"\x17CreateCredentialRequest\x12\x1a\n" +
+	"\busername\x18\x02 \x01(\tR\busername\x12\x12\n" +
+	"\x04hash\x18\x03 \x01(\tR\x04hash\x12\x12\n" +
+	"\x04tags\x18\x04 \x01(\tR\x04tags\"*\n" +
+	"\x18CreateCredentialResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"m\n" +
+	"\x17UpdateCredentialRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
+	"\busername\x18\x02 \x01(\tR\busername\x12\x12\n" +
+	"\x04hash\x18\x03 \x01(\tR\x04hash\x12\x12\n" +
 	"\x04tags\x18\x04 \x01(\tR\x04tags\"&\n" +
-	"\x14CreateChangeResponse\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"o\n" +
-	"\x13UpdateChangeRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
-	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
-	"\x04tags\x18\x04 \x01(\tR\x04tags\"\"\n" +
-	"\x10GetChangeRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"%\n" +
-	"\x13DeleteChangeRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"3\n" +
-	"\x18ListChangesByUserRequest\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\tR\x06userId\"P\n" +
-	"\x19ListChangesByUserResponse\x123\n" +
-	"\achanges\x18\x01 \x03(\v2\x19.degops.svc.golden.ChangeR\achanges\"D\n" +
+	"\x14GetCredentialRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\")\n" +
+	"\x17DeleteCredentialRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"7\n" +
+	"\x1cListCredentialsByUserRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\"c\n" +
+	"\x1dListCredentialsByUserResponse\x12B\n" +
+	"\vcredentials\x18\x01 \x03(\v2 .markitoit.svc.golden.CredentialR\vcredentials\"D\n" +
 	"\x0fHealthyResponse\x121\n" +
-	"\ametrics\x18\x01 \x01(\v2\x17.google.protobuf.StructR\ametrics2\xf5\x03\n" +
-	"\rChangeService\x12E\n" +
-	"\aHealthy\x12\x16.google.protobuf.Empty\x1a\".degops.svc.golden.HealthyResponse\x12Y\n" +
-	"\x06Create\x12&.degops.svc.golden.CreateChangeRequest\x1a'.degops.svc.golden.CreateChangeResponse\x12H\n" +
-	"\x06Update\x12&.degops.svc.golden.UpdateChangeRequest\x1a\x16.google.protobuf.Empty\x12E\n" +
-	"\x03Get\x12#.degops.svc.golden.GetChangeRequest\x1a\x19.degops.svc.golden.Change\x12H\n" +
-	"\x06Delete\x12&.degops.svc.golden.DeleteChangeRequest\x1a\x16.google.protobuf.Empty\x12g\n" +
-	"\n" +
-	"ListByUser\x12+.degops.svc.golden.ListChangesByUserRequest\x1a,.degops.svc.golden.ListChangesByUserResponseB5Z3degops-svc-golden/internal/infrastructure/gapi;gapib\x06proto3"
+	"\ametrics\x18\x01 \x01(\v2\x17.google.protobuf.StructR\ametrics2\xbd\x03\n" +
+	"\x11CredentialService\x12H\n" +
+	"\aHealthy\x12\x16.google.protobuf.Empty\x1a%.markitoit.svc.golden.HealthyResponse\x12g\n" +
+	"\x06Create\x12-.markitoit.svc.golden.CreateCredentialRequest\x1a..markitoit.svc.golden.CreateCredentialResponse\x12O\n" +
+	"\x06Update\x12-.markitoit.svc.golden.UpdateCredentialRequest\x1a\x16.google.protobuf.Empty\x12S\n" +
+	"\x03Get\x12*.markitoit.svc.golden.GetCredentialRequest\x1a .markitoit.svc.golden.Credential\x12O\n" +
+	"\x06Delete\x12-.markitoit.svc.golden.DeleteCredentialRequest\x1a\x16.google.protobuf.EmptyB8Z6markitoit-svc-golden/internal/infrastructure/gapi;gapib\x06proto3"
 
 var (
 	file_model_proto_rawDescOnce sync.Once
@@ -576,38 +557,36 @@ func file_model_proto_rawDescGZIP() []byte {
 
 var file_model_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_model_proto_goTypes = []any{
-	(*Change)(nil),                    // 0: degops.svc.golden.Change
-	(*CreateChangeRequest)(nil),       // 1: degops.svc.golden.CreateChangeRequest
-	(*CreateChangeResponse)(nil),      // 2: degops.svc.golden.CreateChangeResponse
-	(*UpdateChangeRequest)(nil),       // 3: degops.svc.golden.UpdateChangeRequest
-	(*GetChangeRequest)(nil),          // 4: degops.svc.golden.GetChangeRequest
-	(*DeleteChangeRequest)(nil),       // 5: degops.svc.golden.DeleteChangeRequest
-	(*ListChangesByUserRequest)(nil),  // 6: degops.svc.golden.ListChangesByUserRequest
-	(*ListChangesByUserResponse)(nil), // 7: degops.svc.golden.ListChangesByUserResponse
-	(*HealthyResponse)(nil),           // 8: degops.svc.golden.HealthyResponse
-	(*timestamppb.Timestamp)(nil),     // 9: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),           // 10: google.protobuf.Struct
-	(*emptypb.Empty)(nil),             // 11: google.protobuf.Empty
+	(*Credential)(nil),                    // 0: markitoit.svc.golden.Credential
+	(*CreateCredentialRequest)(nil),       // 1: markitoit.svc.golden.CreateCredentialRequest
+	(*CreateCredentialResponse)(nil),      // 2: markitoit.svc.golden.CreateCredentialResponse
+	(*UpdateCredentialRequest)(nil),       // 3: markitoit.svc.golden.UpdateCredentialRequest
+	(*GetCredentialRequest)(nil),          // 4: markitoit.svc.golden.GetCredentialRequest
+	(*DeleteCredentialRequest)(nil),       // 5: markitoit.svc.golden.DeleteCredentialRequest
+	(*ListCredentialsByUserRequest)(nil),  // 6: markitoit.svc.golden.ListCredentialsByUserRequest
+	(*ListCredentialsByUserResponse)(nil), // 7: markitoit.svc.golden.ListCredentialsByUserResponse
+	(*HealthyResponse)(nil),               // 8: markitoit.svc.golden.HealthyResponse
+	(*timestamppb.Timestamp)(nil),         // 9: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),               // 10: google.protobuf.Struct
+	(*emptypb.Empty)(nil),                 // 11: google.protobuf.Empty
 }
 var file_model_proto_depIdxs = []int32{
-	9,  // 0: degops.svc.golden.Change.created_at:type_name -> google.protobuf.Timestamp
-	9,  // 1: degops.svc.golden.Change.updated_at:type_name -> google.protobuf.Timestamp
-	0,  // 2: degops.svc.golden.ListChangesByUserResponse.changes:type_name -> degops.svc.golden.Change
-	10, // 3: degops.svc.golden.HealthyResponse.metrics:type_name -> google.protobuf.Struct
-	11, // 4: degops.svc.golden.ChangeService.Healthy:input_type -> google.protobuf.Empty
-	1,  // 5: degops.svc.golden.ChangeService.Create:input_type -> degops.svc.golden.CreateChangeRequest
-	3,  // 6: degops.svc.golden.ChangeService.Update:input_type -> degops.svc.golden.UpdateChangeRequest
-	4,  // 7: degops.svc.golden.ChangeService.Get:input_type -> degops.svc.golden.GetChangeRequest
-	5,  // 8: degops.svc.golden.ChangeService.Delete:input_type -> degops.svc.golden.DeleteChangeRequest
-	6,  // 9: degops.svc.golden.ChangeService.ListByUser:input_type -> degops.svc.golden.ListChangesByUserRequest
-	8,  // 10: degops.svc.golden.ChangeService.Healthy:output_type -> degops.svc.golden.HealthyResponse
-	2,  // 11: degops.svc.golden.ChangeService.Create:output_type -> degops.svc.golden.CreateChangeResponse
-	11, // 12: degops.svc.golden.ChangeService.Update:output_type -> google.protobuf.Empty
-	0,  // 13: degops.svc.golden.ChangeService.Get:output_type -> degops.svc.golden.Change
-	11, // 14: degops.svc.golden.ChangeService.Delete:output_type -> google.protobuf.Empty
-	7,  // 15: degops.svc.golden.ChangeService.ListByUser:output_type -> degops.svc.golden.ListChangesByUserResponse
-	10, // [10:16] is the sub-list for method output_type
-	4,  // [4:10] is the sub-list for method input_type
+	9,  // 0: markitoit.svc.golden.Credential.created_at:type_name -> google.protobuf.Timestamp
+	9,  // 1: markitoit.svc.golden.Credential.updated_at:type_name -> google.protobuf.Timestamp
+	0,  // 2: markitoit.svc.golden.ListCredentialsByUserResponse.credentials:type_name -> markitoit.svc.golden.Credential
+	10, // 3: markitoit.svc.golden.HealthyResponse.metrics:type_name -> google.protobuf.Struct
+	11, // 4: markitoit.svc.golden.CredentialService.Healthy:input_type -> google.protobuf.Empty
+	1,  // 5: markitoit.svc.golden.CredentialService.Create:input_type -> markitoit.svc.golden.CreateCredentialRequest
+	3,  // 6: markitoit.svc.golden.CredentialService.Update:input_type -> markitoit.svc.golden.UpdateCredentialRequest
+	4,  // 7: markitoit.svc.golden.CredentialService.Get:input_type -> markitoit.svc.golden.GetCredentialRequest
+	5,  // 8: markitoit.svc.golden.CredentialService.Delete:input_type -> markitoit.svc.golden.DeleteCredentialRequest
+	8,  // 9: markitoit.svc.golden.CredentialService.Healthy:output_type -> markitoit.svc.golden.HealthyResponse
+	2,  // 10: markitoit.svc.golden.CredentialService.Create:output_type -> markitoit.svc.golden.CreateCredentialResponse
+	11, // 11: markitoit.svc.golden.CredentialService.Update:output_type -> google.protobuf.Empty
+	0,  // 12: markitoit.svc.golden.CredentialService.Get:output_type -> markitoit.svc.golden.Credential
+	11, // 13: markitoit.svc.golden.CredentialService.Delete:output_type -> google.protobuf.Empty
+	9,  // [9:14] is the sub-list for method output_type
+	4,  // [4:9] is the sub-list for method input_type
 	4,  // [4:4] is the sub-list for extension type_name
 	4,  // [4:4] is the sub-list for extension extendee
 	0,  // [0:4] is the sub-list for field type_name

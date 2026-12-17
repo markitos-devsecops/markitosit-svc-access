@@ -2,9 +2,10 @@ package gapi_test
 
 import (
 	"context"
-	"degops-svc-golden/internal/infrastructure/clients"
-	"degops-svc-golden/internal/infrastructure/gapi"
-	testrepository "degops-svc-golden/internal/test"
+	"markitoit-svc-golden/internal/infrastructure/clients"
+	"markitoit-svc-golden/internal/infrastructure/gapi"
+	"markitoit-svc-golden/internal/test"
+	testrepository "markitoit-svc-golden/internal/test"
 	"net"
 	"testing"
 
@@ -17,7 +18,7 @@ import (
 	"google.golang.org/protobuf/types/known/emptypb"
 )
 
-const testPostgresDSN = "postgres://postgres:postgres@localhost:5432/service_changes?sslmode=disable"
+const testPostgresDSN = "postgres://postgres:postgres@localhost:5433/service_credentials?sslmode=disable"
 
 func TestHealthy(t *testing.T) {
 	repository := testrepository.NewRepositoryStubSpy()
@@ -30,74 +31,57 @@ func TestHealthy(t *testing.T) {
 	assert.Equal(t, "ok", response.Metrics.AsMap()["database"])
 }
 
-func TestChangeServiceEndToEnd(t *testing.T) {
+func TestCredentialServiceEndToEnd(t *testing.T) {
 	repository, err := clients.NewPostgresRepository(testPostgresDSN)
 	require.NoError(t, err)
 
 	client := startTestServer(t, gapi.NewServer(repository))
 
-	createResponse, err := client.Create(t.Context(), &gapi.CreateChangeRequest{
-		UserId:      "920e00e0-e677-43ba-aada-c1f657f1350d",
-		Name:        "test-slug",
-		Description: "test-description",
-		Tags:        "tag1,tag2",
+	createResponse, err := client.Create(t.Context(), &gapi.CreateCredentialRequest{
+		Username: test.VALID_USERNAME,
+		Hash:     test.VALID_HASH,
+		Tags:     test.VALID_TAGS,
 	})
 	require.NoError(t, err)
 	require.NotEmpty(t, createResponse.Id)
 
 	t.Cleanup(func() {
-		_, _ = client.Delete(context.Background(), &gapi.DeleteChangeRequest{Id: createResponse.Id})
+		_, _ = client.Delete(context.Background(), &gapi.DeleteCredentialRequest{Id: createResponse.Id})
 	})
 
-	change, err := client.Get(t.Context(), &gapi.GetChangeRequest{Id: createResponse.Id})
+	credential, err := client.Get(t.Context(), &gapi.GetCredentialRequest{Id: createResponse.Id})
 	require.NoError(t, err)
-	assert.Equal(t, createResponse.Id, change.Id)
+	assert.Equal(t, createResponse.Id, credential.Id)
 
-	_, err = client.Update(t.Context(), &gapi.UpdateChangeRequest{
-		Id:          createResponse.Id,
-		Name:        "updated-slug",
-		Description: "updated-description",
-		Tags:        "updated,tag",
+	_, err = client.Update(t.Context(), &gapi.UpdateCredentialRequest{
+		Id:       createResponse.Id,
+		Username: "updated-username@gmail.com",
+		Hash:     "updated-hash",
+		Tags:     "updated,tag",
 	})
 	require.NoError(t, err)
 
-	change, err = client.Get(t.Context(), &gapi.GetChangeRequest{Id: createResponse.Id})
+	credential, err = client.Get(t.Context(), &gapi.GetCredentialRequest{Id: createResponse.Id})
 	require.NoError(t, err)
-	assert.Equal(t, "updated-slug", change.Name)
-	assert.Equal(t, "updated-description", change.Description)
-	assert.Equal(t, "updated,tag", change.Tags)
+	assert.Equal(t, "updated-username@gmail.com", credential.Username)
+	assert.Equal(t, "updated-hash", credential.Hash)
+	assert.Equal(t, "updated,tag", credential.Tags)
 
-	listResponse, err := client.ListByUser(t.Context(), &gapi.ListChangesByUserRequest{
-		UserId: "920e00e0-e677-43ba-aada-c1f657f1350d",
-	})
-	require.NoError(t, err)
-	found := false
-	for _, listedChange := range listResponse.Changes {
-		if listedChange.Id == change.Id {
-			found = true
-			assert.Equal(t, change.Name, listedChange.Name)
-			assert.Equal(t, change.Description, listedChange.Description)
-			assert.Equal(t, change.Tags, listedChange.Tags)
-			break
-		}
-	}
-	assert.True(t, found)
-
-	_, err = client.Delete(t.Context(), &gapi.DeleteChangeRequest{Id: createResponse.Id})
+	_, err = client.Delete(t.Context(), &gapi.DeleteCredentialRequest{Id: createResponse.Id})
 	require.NoError(t, err)
 
-	_, err = client.Get(t.Context(), &gapi.GetChangeRequest{Id: createResponse.Id})
+	_, err = client.Get(t.Context(), &gapi.GetCredentialRequest{Id: createResponse.Id})
 	assert.Equal(t, codes.NotFound, status.Code(err))
 }
 
-func startTestServer(t *testing.T, service gapi.ChangeServiceServer) gapi.ChangeServiceClient {
+func startTestServer(t *testing.T, service gapi.CredentialServiceServer) gapi.CredentialServiceClient {
 	t.Helper()
 
 	listener, err := net.Listen("tcp", "127.0.0.1:0")
 	require.NoError(t, err)
 
 	server := grpc.NewServer()
-	gapi.RegisterChangeServiceServer(server, service)
+	gapi.RegisterCredentialServiceServer(server, service)
 
 	go func() {
 		_ = server.Serve(listener)
@@ -118,5 +102,5 @@ func startTestServer(t *testing.T, service gapi.ChangeServiceServer) gapi.Change
 		_ = connection.Close()
 	})
 
-	return gapi.NewChangeServiceClient(connection)
+	return gapi.NewCredentialServiceClient(connection)
 }

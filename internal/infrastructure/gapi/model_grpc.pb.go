@@ -20,291 +20,253 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ChangeService_Healthy_FullMethodName    = "/degops.svc.golden.ChangeService/Healthy"
-	ChangeService_Create_FullMethodName     = "/degops.svc.golden.ChangeService/Create"
-	ChangeService_Update_FullMethodName     = "/degops.svc.golden.ChangeService/Update"
-	ChangeService_Get_FullMethodName        = "/degops.svc.golden.ChangeService/Get"
-	ChangeService_Delete_FullMethodName     = "/degops.svc.golden.ChangeService/Delete"
-	ChangeService_ListByUser_FullMethodName = "/degops.svc.golden.ChangeService/ListByUser"
+	CredentialService_Healthy_FullMethodName = "/markitoit.svc.golden.CredentialService/Healthy"
+	CredentialService_Create_FullMethodName  = "/markitoit.svc.golden.CredentialService/Create"
+	CredentialService_Update_FullMethodName  = "/markitoit.svc.golden.CredentialService/Update"
+	CredentialService_Get_FullMethodName     = "/markitoit.svc.golden.CredentialService/Get"
+	CredentialService_Delete_FullMethodName  = "/markitoit.svc.golden.CredentialService/Delete"
 )
 
-// ChangeServiceClient is the client API for ChangeService service.
+// CredentialServiceClient is the client API for CredentialService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type ChangeServiceClient interface {
+type CredentialServiceClient interface {
 	Healthy(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*HealthyResponse, error)
-	Create(ctx context.Context, in *CreateChangeRequest, opts ...grpc.CallOption) (*CreateChangeResponse, error)
-	Update(ctx context.Context, in *UpdateChangeRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
-	Get(ctx context.Context, in *GetChangeRequest, opts ...grpc.CallOption) (*Change, error)
-	Delete(ctx context.Context, in *DeleteChangeRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
-	ListByUser(ctx context.Context, in *ListChangesByUserRequest, opts ...grpc.CallOption) (*ListChangesByUserResponse, error)
+	Create(ctx context.Context, in *CreateCredentialRequest, opts ...grpc.CallOption) (*CreateCredentialResponse, error)
+	Update(ctx context.Context, in *UpdateCredentialRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	Get(ctx context.Context, in *GetCredentialRequest, opts ...grpc.CallOption) (*Credential, error)
+	Delete(ctx context.Context, in *DeleteCredentialRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 }
 
-type changeServiceClient struct {
+type credentialServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
-func NewChangeServiceClient(cc grpc.ClientConnInterface) ChangeServiceClient {
-	return &changeServiceClient{cc}
+func NewCredentialServiceClient(cc grpc.ClientConnInterface) CredentialServiceClient {
+	return &credentialServiceClient{cc}
 }
 
-func (c *changeServiceClient) Healthy(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*HealthyResponse, error) {
+func (c *credentialServiceClient) Healthy(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*HealthyResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(HealthyResponse)
-	err := c.cc.Invoke(ctx, ChangeService_Healthy_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, CredentialService_Healthy_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *changeServiceClient) Create(ctx context.Context, in *CreateChangeRequest, opts ...grpc.CallOption) (*CreateChangeResponse, error) {
+func (c *credentialServiceClient) Create(ctx context.Context, in *CreateCredentialRequest, opts ...grpc.CallOption) (*CreateCredentialResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CreateChangeResponse)
-	err := c.cc.Invoke(ctx, ChangeService_Create_FullMethodName, in, out, cOpts...)
+	out := new(CreateCredentialResponse)
+	err := c.cc.Invoke(ctx, CredentialService_Create_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *changeServiceClient) Update(ctx context.Context, in *UpdateChangeRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(emptypb.Empty)
-	err := c.cc.Invoke(ctx, ChangeService_Update_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *changeServiceClient) Get(ctx context.Context, in *GetChangeRequest, opts ...grpc.CallOption) (*Change, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Change)
-	err := c.cc.Invoke(ctx, ChangeService_Get_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *changeServiceClient) Delete(ctx context.Context, in *DeleteChangeRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+func (c *credentialServiceClient) Update(ctx context.Context, in *UpdateCredentialRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(emptypb.Empty)
-	err := c.cc.Invoke(ctx, ChangeService_Delete_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, CredentialService_Update_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *changeServiceClient) ListByUser(ctx context.Context, in *ListChangesByUserRequest, opts ...grpc.CallOption) (*ListChangesByUserResponse, error) {
+func (c *credentialServiceClient) Get(ctx context.Context, in *GetCredentialRequest, opts ...grpc.CallOption) (*Credential, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListChangesByUserResponse)
-	err := c.cc.Invoke(ctx, ChangeService_ListByUser_FullMethodName, in, out, cOpts...)
+	out := new(Credential)
+	err := c.cc.Invoke(ctx, CredentialService_Get_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-// ChangeServiceServer is the server API for ChangeService service.
-// All implementations must embed UnimplementedChangeServiceServer
+func (c *credentialServiceClient) Delete(ctx context.Context, in *DeleteCredentialRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, CredentialService_Delete_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// CredentialServiceServer is the server API for CredentialService service.
+// All implementations must embed UnimplementedCredentialServiceServer
 // for forward compatibility.
-type ChangeServiceServer interface {
+type CredentialServiceServer interface {
 	Healthy(context.Context, *emptypb.Empty) (*HealthyResponse, error)
-	Create(context.Context, *CreateChangeRequest) (*CreateChangeResponse, error)
-	Update(context.Context, *UpdateChangeRequest) (*emptypb.Empty, error)
-	Get(context.Context, *GetChangeRequest) (*Change, error)
-	Delete(context.Context, *DeleteChangeRequest) (*emptypb.Empty, error)
-	ListByUser(context.Context, *ListChangesByUserRequest) (*ListChangesByUserResponse, error)
-	mustEmbedUnimplementedChangeServiceServer()
+	Create(context.Context, *CreateCredentialRequest) (*CreateCredentialResponse, error)
+	Update(context.Context, *UpdateCredentialRequest) (*emptypb.Empty, error)
+	Get(context.Context, *GetCredentialRequest) (*Credential, error)
+	Delete(context.Context, *DeleteCredentialRequest) (*emptypb.Empty, error)
+	mustEmbedUnimplementedCredentialServiceServer()
 }
 
-// UnimplementedChangeServiceServer must be embedded to have
+// UnimplementedCredentialServiceServer must be embedded to have
 // forward compatible implementations.
 //
 // NOTE: this should be embedded by value instead of pointer to avoid a nil
 // pointer dereference when methods are called.
-type UnimplementedChangeServiceServer struct{}
+type UnimplementedCredentialServiceServer struct{}
 
-func (UnimplementedChangeServiceServer) Healthy(context.Context, *emptypb.Empty) (*HealthyResponse, error) {
+func (UnimplementedCredentialServiceServer) Healthy(context.Context, *emptypb.Empty) (*HealthyResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Healthy not implemented")
 }
-func (UnimplementedChangeServiceServer) Create(context.Context, *CreateChangeRequest) (*CreateChangeResponse, error) {
+func (UnimplementedCredentialServiceServer) Create(context.Context, *CreateCredentialRequest) (*CreateCredentialResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Create not implemented")
 }
-func (UnimplementedChangeServiceServer) Update(context.Context, *UpdateChangeRequest) (*emptypb.Empty, error) {
+func (UnimplementedCredentialServiceServer) Update(context.Context, *UpdateCredentialRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method Update not implemented")
 }
-func (UnimplementedChangeServiceServer) Get(context.Context, *GetChangeRequest) (*Change, error) {
+func (UnimplementedCredentialServiceServer) Get(context.Context, *GetCredentialRequest) (*Credential, error) {
 	return nil, status.Error(codes.Unimplemented, "method Get not implemented")
 }
-func (UnimplementedChangeServiceServer) Delete(context.Context, *DeleteChangeRequest) (*emptypb.Empty, error) {
+func (UnimplementedCredentialServiceServer) Delete(context.Context, *DeleteCredentialRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method Delete not implemented")
 }
-func (UnimplementedChangeServiceServer) ListByUser(context.Context, *ListChangesByUserRequest) (*ListChangesByUserResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListByUser not implemented")
-}
-func (UnimplementedChangeServiceServer) mustEmbedUnimplementedChangeServiceServer() {}
-func (UnimplementedChangeServiceServer) testEmbeddedByValue()                       {}
+func (UnimplementedCredentialServiceServer) mustEmbedUnimplementedCredentialServiceServer() {}
+func (UnimplementedCredentialServiceServer) testEmbeddedByValue()                           {}
 
-// UnsafeChangeServiceServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to ChangeServiceServer will
+// UnsafeCredentialServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to CredentialServiceServer will
 // result in compilation errors.
-type UnsafeChangeServiceServer interface {
-	mustEmbedUnimplementedChangeServiceServer()
+type UnsafeCredentialServiceServer interface {
+	mustEmbedUnimplementedCredentialServiceServer()
 }
 
-func RegisterChangeServiceServer(s grpc.ServiceRegistrar, srv ChangeServiceServer) {
-	// If the following call panics, it indicates UnimplementedChangeServiceServer was
+func RegisterCredentialServiceServer(s grpc.ServiceRegistrar, srv CredentialServiceServer) {
+	// If the following call panics, it indicates UnimplementedCredentialServiceServer was
 	// embedded by pointer and is nil.  This will cause panics if an
 	// unimplemented method is ever invoked, so we test this at initialization
 	// time to prevent it from happening at runtime later due to I/O.
 	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
 		t.testEmbeddedByValue()
 	}
-	s.RegisterService(&ChangeService_ServiceDesc, srv)
+	s.RegisterService(&CredentialService_ServiceDesc, srv)
 }
 
-func _ChangeService_Healthy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _CredentialService_Healthy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ChangeServiceServer).Healthy(ctx, in)
+		return srv.(CredentialServiceServer).Healthy(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: ChangeService_Healthy_FullMethodName,
+		FullMethod: CredentialService_Healthy_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ChangeServiceServer).Healthy(ctx, req.(*emptypb.Empty))
+		return srv.(CredentialServiceServer).Healthy(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ChangeService_Create_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreateChangeRequest)
+func _CredentialService_Create_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateCredentialRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ChangeServiceServer).Create(ctx, in)
+		return srv.(CredentialServiceServer).Create(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: ChangeService_Create_FullMethodName,
+		FullMethod: CredentialService_Create_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ChangeServiceServer).Create(ctx, req.(*CreateChangeRequest))
+		return srv.(CredentialServiceServer).Create(ctx, req.(*CreateCredentialRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ChangeService_Update_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateChangeRequest)
+func _CredentialService_Update_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateCredentialRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ChangeServiceServer).Update(ctx, in)
+		return srv.(CredentialServiceServer).Update(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: ChangeService_Update_FullMethodName,
+		FullMethod: CredentialService_Update_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ChangeServiceServer).Update(ctx, req.(*UpdateChangeRequest))
+		return srv.(CredentialServiceServer).Update(ctx, req.(*UpdateCredentialRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ChangeService_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetChangeRequest)
+func _CredentialService_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCredentialRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ChangeServiceServer).Get(ctx, in)
+		return srv.(CredentialServiceServer).Get(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: ChangeService_Get_FullMethodName,
+		FullMethod: CredentialService_Get_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ChangeServiceServer).Get(ctx, req.(*GetChangeRequest))
+		return srv.(CredentialServiceServer).Get(ctx, req.(*GetCredentialRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ChangeService_Delete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteChangeRequest)
+func _CredentialService_Delete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteCredentialRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ChangeServiceServer).Delete(ctx, in)
+		return srv.(CredentialServiceServer).Delete(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: ChangeService_Delete_FullMethodName,
+		FullMethod: CredentialService_Delete_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ChangeServiceServer).Delete(ctx, req.(*DeleteChangeRequest))
+		return srv.(CredentialServiceServer).Delete(ctx, req.(*DeleteCredentialRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ChangeService_ListByUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListChangesByUserRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ChangeServiceServer).ListByUser(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: ChangeService_ListByUser_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ChangeServiceServer).ListByUser(ctx, req.(*ListChangesByUserRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-// ChangeService_ServiceDesc is the grpc.ServiceDesc for ChangeService service.
+// CredentialService_ServiceDesc is the grpc.ServiceDesc for CredentialService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
-var ChangeService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "degops.svc.golden.ChangeService",
-	HandlerType: (*ChangeServiceServer)(nil),
+var CredentialService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "markitoit.svc.golden.CredentialService",
+	HandlerType: (*CredentialServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
 			MethodName: "Healthy",
-			Handler:    _ChangeService_Healthy_Handler,
+			Handler:    _CredentialService_Healthy_Handler,
 		},
 		{
 			MethodName: "Create",
-			Handler:    _ChangeService_Create_Handler,
+			Handler:    _CredentialService_Create_Handler,
 		},
 		{
 			MethodName: "Update",
-			Handler:    _ChangeService_Update_Handler,
+			Handler:    _CredentialService_Update_Handler,
 		},
 		{
 			MethodName: "Get",
-			Handler:    _ChangeService_Get_Handler,
+			Handler:    _CredentialService_Get_Handler,
 		},
 		{
 			MethodName: "Delete",
-			Handler:    _ChangeService_Delete_Handler,
-		},
-		{
-			MethodName: "ListByUser",
-			Handler:    _ChangeService_ListByUser_Handler,
+			Handler:    _CredentialService_Delete_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

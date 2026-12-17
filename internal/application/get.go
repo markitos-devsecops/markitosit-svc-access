@@ -1,9 +1,9 @@
 package application
 
 import (
-	"degops-svc-golden/internal/domain/models"
-	"degops-svc-golden/internal/domain/persistence"
-	"degops-svc-golden/internal/domain/types"
+	"markitoit-svc-golden/internal/domain/models"
+	"markitoit-svc-golden/internal/domain/persistence"
+	"markitoit-svc-golden/internal/domain/types"
 )
 
 type GetUseCase struct {
@@ -16,7 +16,7 @@ func NewGetUseCase(repository persistence.Repository) *GetUseCase {
 	}
 }
 
-func (c *GetUseCase) Execute(id string) (*models.Change, error) {
+func (c *GetUseCase) Execute(id string) (*models.Credential, error) {
 	validId, err := types.NewId(id)
 	if err != nil {
 		return nil, err

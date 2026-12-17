@@ -1,7 +1,7 @@
 package types_test
 
 import (
-	"degops-svc-golden/internal/domain/types"
+	"markitoit-svc-golden/internal/domain/types"
 	"testing"
 
 	"github.com/stretchr/testify/assert"

@@ -1,11 +1,11 @@
 package main
 
 import (
-	"degops-svc-golden/internal/infrastructure/clients"
-	"degops-svc-golden/internal/infrastructure/gapi"
 	"errors"
 	"fmt"
 	"log"
+	"markitoit-svc-golden/internal/infrastructure/clients"
+	"markitoit-svc-golden/internal/infrastructure/gapi"
 	"net"
 	"os"
 	"strings"
@@ -46,7 +46,7 @@ func run() error {
 	}
 
 	server := grpc.NewServer()
-	gapi.RegisterChangeServiceServer(server, gapi.NewServer(repository))
+	gapi.RegisterCredentialServiceServer(server, gapi.NewServer(repository))
 
 	log.Printf("gRPC server listening on %s", serverAddress)
 	if err := server.Serve(listener); err != nil {
