@@ -1,16 +1,16 @@
 package application
 
 import (
+	"markitoit-svc-golden/internal/domain/contracts"
 	"markitoit-svc-golden/internal/domain/models"
-	"markitoit-svc-golden/internal/domain/persistence"
 	"markitoit-svc-golden/internal/domain/types"
 )
 
 type GetUseCase struct {
-	repository persistence.Repository
+	repository contracts.Repository
 }
 
-func NewGetUseCase(repository persistence.Repository) *GetUseCase {
+func NewGetUseCase(repository contracts.Repository) *GetUseCase {
 	return &GetUseCase{
 		repository: repository,
 	}

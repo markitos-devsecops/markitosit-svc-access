@@ -1,15 +1,15 @@
 package application
 
 import (
-	"markitoit-svc-golden/internal/domain/persistence"
+	"markitoit-svc-golden/internal/domain/contracts"
 	"markitoit-svc-golden/internal/domain/types"
 )
 
 type DeleteUseCase struct {
-	repository persistence.Repository
+	repository contracts.Repository
 }
 
-func NewDeleteUseCase(repository persistence.Repository) *DeleteUseCase {
+func NewDeleteUseCase(repository contracts.Repository) *DeleteUseCase {
 	return &DeleteUseCase{
 		repository: repository,
 	}

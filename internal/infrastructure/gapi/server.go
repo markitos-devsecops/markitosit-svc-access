@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 	"markitoit-svc-golden/internal/application"
+	"markitoit-svc-golden/internal/domain/contracts"
 	"markitoit-svc-golden/internal/domain/models"
-	"markitoit-svc-golden/internal/domain/persistence"
 	"markitoit-svc-golden/internal/domain/types"
 	"markitoit-svc-golden/internal/infrastructure/clients"
 
@@ -25,14 +25,14 @@ var (
 type Server struct {
 	UnimplementedCredentialServiceServer
 
-	repository    persistence.Repository
+	repository    contracts.Repository
 	createUseCase *application.CreateUseCase
 	updateUseCase *application.UpdateUseCase
 	getUseCase    *application.GetUseCase
 	deleteUseCase *application.DeleteUseCase
 }
 
-func NewServer(repository persistence.Repository) *Server {
+func NewServer(repository contracts.Repository) *Server {
 	return &Server{
 		repository:    repository,
 		createUseCase: application.NewCreateUseCase(repository),

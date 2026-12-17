@@ -2,22 +2,22 @@ package application
 
 import (
 	"errors"
-	"markitoit-svc-golden/internal/domain/persistence"
+	"markitoit-svc-golden/internal/domain/contracts"
 	"markitoit-svc-golden/internal/domain/types"
 	"time"
 )
 
 type UpdateUseCase struct {
-	repository persistence.Repository
+	repository contracts.Repository
 }
 
-func NewUpdateUseCase(repository persistence.Repository) *UpdateUseCase {
+func NewUpdateUseCase(repository contracts.Repository) *UpdateUseCase {
 	return &UpdateUseCase{
 		repository: repository,
 	}
 }
 
-func (c *UpdateUseCase) Execute(id, username, description, tags string) error {
+func (c *UpdateUseCase) Execute(id, username, hash, tags string) error {
 	validId, err := types.NewId(id)
 	if err != nil {
 		return err
@@ -33,7 +33,7 @@ func (c *UpdateUseCase) Execute(id, username, description, tags string) error {
 		errs = append(errs, err)
 	}
 
-	validHash, err := types.NewHash(description)
+	validHash, err := types.NewHash(hash)
 	if err != nil {
 		errs = append(errs, err)
 	}

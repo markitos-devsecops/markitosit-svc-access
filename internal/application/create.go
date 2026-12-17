@@ -2,15 +2,15 @@ package application
 
 import (
 	"errors"
+	"markitoit-svc-golden/internal/domain/contracts"
 	"markitoit-svc-golden/internal/domain/models"
-	"markitoit-svc-golden/internal/domain/persistence"
 )
 
 type CreateUseCase struct {
-	repository persistence.Repository
+	repository contracts.Repository
 }
 
-func NewCreateUseCase(repository persistence.Repository) *CreateUseCase {
+func NewCreateUseCase(repository contracts.Repository) *CreateUseCase {
 	return &CreateUseCase{
 		repository: repository,
 	}

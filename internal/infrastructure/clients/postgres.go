@@ -3,8 +3,8 @@ package clients
 import (
 	"context"
 	"errors"
+	"markitoit-svc-golden/internal/domain/contracts"
 	"markitoit-svc-golden/internal/domain/models"
-	"markitoit-svc-golden/internal/domain/persistence"
 	"markitoit-svc-golden/internal/domain/types"
 	"strings"
 	"time"
@@ -13,7 +13,7 @@ import (
 	"gorm.io/gorm"
 )
 
-var _ persistence.Repository = (*PostgresRepository)(nil)
+var _ contracts.Repository = (*PostgresRepository)(nil)
 
 var (
 	ErrDSNRequired    = errors.New("dsn is required")
